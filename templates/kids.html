@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Courses | Hyntrixx Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kids.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <style>
+    * {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+</style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('index') }}" style="text-decoration: none;">
+                    <h1>
+                        <span class="yellow-text">HYNTRIXX</span>
+                        <span class="black-text">TECH</span>
+                    </h1>
+                    <p class="tagline">Technological and Educare Solutions</p>
+                </a>
+            </div>
+               <div class="startup-india-badge" onclick="window.open('https://www.startupindia.gov.in/', '_blank')" title="Recognized by Startup India">
+                <div class="startup-logo">
+                    <img src="{{ url_for('static', filename='images/startup-india-logo.png') }}" 
+                         alt="Startup India" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='🇮🇳'">
+                </div>
+                <div class="startup-info">
+                    <span class="startup-name">STARTUP INDIA</span>
+                    <span class="startup-id">IN-0226-9402EP</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('kids_home') }}" class="active">Kids</a></li>
+                <li><a href="{{ url_for('college_home') }}">College</a></li>
+                {% if session.get('user_id') %}
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('logout') }}" class="btn-login">Logout</a></li>
+                {% else %}
+                    <li><a href="#" class="btn-login" onclick="showAuthModal('login')">Login</a></li>
+                    <li><a href="#" class="btn-register" onclick="showAuthModal('register')">Register</a></li>
+                {% endif %}
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Kids Header -->
+    <section class="kids-header">
+        <div class="container">
+            <h1>Kids Learning Center</h1>
+            <p>Interactive courses for Class 1 to Class 10</p>
+            <p class="subtitle">Aligned with school curriculum | Engaging content | Fun learning</p>
+        </div>
+    </section>
+
+    <!-- Tablet Giveaway Section -->
+    <section class="tablet-giveaway">
+        <div class="container">
+            <div class="tablet-content">
+                <div class="tablet-text">
+                    <h2><i class="fas fa-tablet-alt"></i> Free Tablets for Students!</h2>
+                    <p>Enroll in any Kids course and get a free tablet device to enhance your learning experience.</p>
+                    <ul class="tablet-features">
+                        <li><i class="fas fa-check-circle"></i> 10-inch HD Display</li>
+                        <li><i class="fas fa-check-circle"></i> 64GB Storage</li>
+                        <li><i class="fas fa-check-circle"></i> Pre-loaded educational apps</li>
+                        <li><i class="fas fa-check-circle"></i> 1-year warranty</li>
+                        <li><i class="fas fa-check-circle"></i> Free protective case</li>
+                    </ul>
+                    <a href="#" class="btn-primary" onclick="{% if session.get('user_id') %}window.location.href='{{ url_for('kids_home') }}'{% else %}showAuthModal('register'){% endif %}" style="margin-top: 1.5rem;">
+                        <i class="fas fa-gift"></i> Claim Your Tablet
+                    </a>
+                </div>
+                <div class="tablet-animation">
+                    <div class="tablet-device">
+                        <div class="tablet-glow"></div>
+                        <div class="tablet-frame">
+                            <div class="tablet-screen">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                        </div>
+                        <div class="tablet-badge">
+                            <i class="fas fa-star"></i> FREE
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Selection with Card Layout -->
+    <section class="class-selection">
+        <div class="container">
+            <h2 class="section-title">Select Your <span class="yellow-text">Class</span></h2>
+            <div class="class-grid">
+                {% for class_level in range(1, 11) %}
+                <div class="class-card" data-class="{{ class_level }}">
+                    <div class="class-number">
+                        <span>{{ class_level }}</span>
+                    </div>
+                    <h3>Class {{ class_level }}</h3>
+                    {% if class_level == 1 %}
+                        <p>English, Mathematics</p>
+                    {% elif class_level == 2 %}
+                        <p>English, Mathematics</p>
+                    {% elif class_level == 3 %}
+                        <p>English, Mathematics, EVS</p>
+                    {% elif class_level == 4 %}
+                        <p>English, Mathematics, EVS</p>
+                    {% elif class_level == 5 %}
+                        <p>English, Mathematics, EVS</p>
+                    {% elif class_level == 6 %}
+                        <p>Mathematics, Science, Social Science</p>
+                    {% elif class_level == 7 %}
+                        <p>Mathematics, Science, Social Science</p>
+                    {% elif class_level == 8 %}
+                        <p>English, Mathematics, Science, Social Science</p>
+                    {% elif class_level == 9 %}
+                        <p>English, Mathematics, Physics, Chemistry, Biology, Social Science</p>
+                    {% elif class_level == 10 %}
+                        <p>English, Mathematics, Physics, Chemistry, Biology, Social Science</p>
+                    {% endif %}
+                    <button class="btn-class" onclick="{% if session.get('user_id') %}window.location.href='{{ url_for('kids_class', class_level=class_level) }}'{% else %}showAuthModal('login'){% endif %}">
+                        View Subjects <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Subjects by Class -->
+    <section class="featured-subjects">
+        <div class="container">
+            <h2 class="section-title">Popular <span class="yellow-text">Subjects</span></h2>
+            
+            <!-- Class 1 Subjects Card Grid -->
+            <div class="subjects-grid">
+                <!-- English Card -->
+                <div class="subject-card-large">
+                    <div class="subject-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>English</h3>
+                    <p class="subject-description">Develop reading, writing, and communication skills with interactive stories and activities.</p>
+                    <div class="subject-tags">
+                        <span class="tag">Grammar</span>
+                        <span class="tag">Vocabulary</span>
+                        <span class="tag">Comprehension</span>
+                        <span class="tag">Writing</span>
+                    </div>
+                    <div class="subject-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Class 1</span>
+                        <span class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.8
+                        </span>
+                    </div>
+                    <button class="btn-view-syllabus" onclick="{% if session.get('user_id') %}window.location.href='{{ url_for('kids_class', class_level=1) }}?subject=english'{% else %}showAuthModal('login'){% endif %}">
+                        View Syllabus <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Mathematics Card -->
+                <div class="subject-card-large">
+                    <div class="subject-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Mathematics</h3>
+                    <p class="subject-description">Build strong mathematical foundation with numbers, shapes, patterns, and problem-solving.</p>
+                    <div class="subject-tags">
+                        <span class="tag">Numbers</span>
+                        <span class="tag">Addition</span>
+                        <span class="tag">Subtraction</span>
+                        <span class="tag">Shapes</span>
+                    </div>
+                    <div class="subject-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Class 1</span>
+                        <span class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            5.0
+                        </span>
+                    </div>
+                    <button class="btn-view-syllabus" onclick="{% if session.get('user_id') %}window.location.href='{{ url_for('kids_class', class_level=1) }}?subject=mathematics'{% else %}showAuthModal('login'){% endif %}">
+                        View Syllabus <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- EVS Card (Class 3-5) -->
+                <div class="subject-card-large">
+                    <div class="subject-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Environmental Studies</h3>
+                    <p class="subject-description">Explore nature, plants, animals, and our environment through fun experiments and activities.</p>
+                    <div class="subject-tags">
+                        <span class="tag">Plants</span>
+                        <span class="tag">Animals</span>
+                        <span class="tag">Water</span>
+                        <span class="tag">Air</span>
+                    </div>
+                    <div class="subject-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Class 3-5</span>
+                        <span class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.7
+                        </span>
+                    </div>
+                    <button class="btn-view-syllabus" onclick="{% if session.get('user_id') %}window.location.href='{{ url_for('kids_class', class_level=3) }}?subject=evs'{% else %}showAuthModal('login'){% endif %}">
+                        View Syllabus <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Science Card (Class 6-10) -->
+                <div class="subject-card-large">
+                    <div class="subject-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Science</h3>
+                    <p class="subject-description">Discover the wonders of science with physics, chemistry, and biology concepts.</p>
+                    <div class="subject-tags">
+                        <span class="tag">Physics</span>
+                        <span class="tag">Chemistry</span>
+                        <span class="tag">Biology</span>
+                        <span class="tag">Experiments</span>
+                    </div>
+                    <div class="subject-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Class 6-10</span>
+                        <span class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            5.0
+                        </span>
+                    </div>
+                    <button class="btn-view-syllabus" onclick="{% if session.get('user_id') %}window.location.href='{{ url_for('kids_class', class_level=6) }}?subject=science'{% else %}showAuthModal('login'){% endif %}">
+                        View Syllabus <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Social Science Card (Class 6-10) -->
+                <div class="subject-card-large">
+                    <div class="subject-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <h3>Social Science</h3>
+                    <p class="subject-description">Learn about history, geography, and civics through engaging stories and maps.</p>
+                    <div class="subject-tags">
+                        <span class="tag">History</span>
+                        <span class="tag">Geography</span>
+                        <span class="tag">Civics</span>
+                        <span class="tag">Economics</span>
+                    </div>
+                    <div class="subject-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Class 6-10</span>
+                        <span class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            4.6
+                        </span>
+                    </div>
+                    <button class="btn-view-syllabus" onclick="{% if session.get('user_id') %}window.location.href='{{ url_for('kids_class', class_level=6) }}?subject=social'{% else %}showAuthModal('login'){% endif %}">
+                        View Syllabus <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Computer Science Card -->
+                <div class="subject-card-large">
+                    <div class="subject-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Computer Science</h3>
+                    <p class="subject-description">Introduction to computers, coding basics, and digital literacy for young learners.</p>
+                    <div class="subject-tags">
+                        <span class="tag">Basics</span>
+                        <span class="tag">Coding</span>
+                        <span class="tag">Internet</span>
+                        <span class="tag">Projects</span>
+                    </div>
+                    <div class="subject-meta">
+                        <span><i class="fas fa-calendar-alt"></i> Class 1-10</span>
+                        <span class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            4.9
+                        </span>
+                    </div>
+                    <button class="btn-view-syllabus" onclick="{% if session.get('user_id') %}window.location.href='{{ url_for('kids_class', class_level=1) }}?subject=computer'{% else %}showAuthModal('login'){% endif %}">
+                        View Syllabus <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="center" style="margin-top: 3rem;">
+                <button class="btn-primary btn-large" onclick="{% if session.get('user_id') %}window.location.href='{{ url_for('kids_home') }}'{% else %}showAuthModal('login'){% endif %}">
+                    <i class="fas fa-child"></i> Explore All Kids Courses
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kids Features -->
+    <section class="kids-features">
+        <div class="container">
+            <h2 class="section-title", style="color: #FFD700 ;">Why Kids Love <span class="yellow-text">Learning</span> With Us</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Interactive Games</h3>
+                    <p>Learning through fun educational games</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Animated Videos</h3>
+                    <p>Engaging animated content for better understanding</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Rewards & Badges</h3>
+                    <p>Earn rewards for completing lessons</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Progress Tracking</h3>
+                    <p>Parents can monitor child's progress</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>Story-Based Learning</h3>
+                    <p>Learn concepts through interesting stories</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Parent-Teacher Connect</h3>
+                    <p>Regular updates and feedback sessions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <h2><span class="yellow-text">HYNTRIXX</span><span class="white-text">TECH</span></h2>
+                        <p class="tagline">Technological and Educare Solutions</p>
+                    </div>
+                    <p class="footer-about">
+                        Making learning fun and effective for kids with interactive content and expert guidance.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="{{ url_for('kids_home') }}"><i class="fas fa-chevron-right"></i> Kids Courses</a></li>
+                        <li><a href="{{ url_for('college_home') }}"><i class="fas fa-chevron-right"></i> College Courses</a></li>
+                        <li><a href="{{ url_for('preuniversity') }}">PUC</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                        <li>
+                            <a href="{{ url_for('placement_disclaimer') }}">
+                                <i class="fas fa-chevron-right"></i> Disclaimer
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('privacy_policy') }}">
+                                <i class="fas fa-chevron-right"></i> Privacy Policy
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('terms_of_service') }}">
+                                <i class="fas fa-chevron-right"></i> Terms of Service
+                            </a>
+                        </li> 
+                        <li>
+                            <a href="{{ url_for('refund_policy') }}">
+                                <i class="fas fa-chevron-right"></i> Refund Policy
+                            </a>
+                        </li>                           
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-envelope"></i> support@hyntrixx.com</p>
+                    <p><i class="fas fa-phone"></i> +91 8971506103</p>
+                    <p><i class="fas fa-clock"></i> Support: 9 AM - 6 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2024 Hyntrixx Technological and Educare Solutions. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="auth-close">&times;</span>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+            </div>
+            
+            <div id="loginForm" class="auth-form active">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="login-email" required placeholder="Enter your email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="login-password" required placeholder="Enter your password">
+                            <i class="fas fa-eye toggle-password" onclick="togglePassword('login-password')"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-auth">Login</button>
+                </form>
+            </div>
+            
+            <div id="registerForm" class="auth-form">
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="register-name" required placeholder="Enter your full name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="register-email" required placeholder="Enter your email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="register-password" required placeholder="Create a password">
+                            <i class="fas fa-eye toggle-password" onclick="togglePassword('register-password')"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">Confirm Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="register-confirm" required placeholder="Confirm your password">
+                            <i class="fas fa-eye toggle-password" onclick="togglePassword('register-confirm')"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-auth">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Authentication Modal Functions
+        function showAuthModal(tab = 'login') {
+            document.getElementById('authModal').classList.add('active');
+            switchAuthTab(tab);
+        }
+        
+        function switchAuthTab(tab) {
+            const tabs = document.querySelectorAll('.auth-tab');
+            const forms = document.querySelectorAll('.auth-form');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'login') {
+                tabs[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+        }
+        
+        // Close modal
+        document.querySelector('.auth-close')?.addEventListener('click', function() {
+            document.getElementById('authModal').classList.remove('active');
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('auth-modal')) {
+                document.getElementById('authModal').classList.remove('active');
+            }
+        });
+        
+        // Toggle Password
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = input.nextElementSibling;
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+        
+        // Handle Login
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            const formData = new FormData();
+            formData.append('email', email);
+            formData.append('password', password);
+            
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification('Login successful! Redirecting...', 'success');
+                    setTimeout(() => {
+                        window.location.href = data.redirect;
+                    }, 1500);
+                } else {
+                    showNotification(data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('An error occurred. Please try again.', 'error');
+            }
+        }
+        
+        // Handle Register
+        async function handleRegister(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirm_password = document.getElementById('register-confirm').value;
+            
+            if (password !== confirm_password) {
+                showNotification('Passwords do not match!', 'error');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('username', username);
+            formData.append('email', email);
+            formData.append('password', password);
+            formData.append('confirm_password', confirm_password);
+            
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification(data.message, 'success');
+                    setTimeout(() => {
+                        switchAuthTab('login');
+                    }, 1500);
+                } else {
+                    showNotification(data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('An error occurred. Please try again.', 'error');
+            }
+        }
+        
+        // Show Notification
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `toast toast-${type}`;
+            notification.innerHTML = `
+                <div class="toast-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+                <button class="toast-close">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+            
+            notification.querySelector('.toast-close').addEventListener('click', () => {
+                notification.remove();
+            });
+        }
+    </script>
+</body>
+</html>

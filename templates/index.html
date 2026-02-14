@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyntrixx | Technological and Educare Solutions</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <style>
+    * {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+</style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('index') }}" class="logo-link">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" 
+                        alt="Hyntrixx Logo" 
+                        class="logo-img">
+
+                    <div class="logo-text">
+                        <h1>
+                            <span class="yellow-text">HYNTRIXX</span>
+                            <span class="black-text">TECH</span>
+                        </h1>
+                        <p class="tagline">Technological and Educare Solutions</p>
+                    </div>
+                </a>
+            </div>
+             <div class="startup-india-badge" onclick="window.open('https://www.startupindia.gov.in/', '_blank')" title="Recognized by Startup India">
+                <div class="startup-logo">
+                    <img src="{{ url_for('static', filename='images/startup-india-logo.png') }}" 
+                         alt="Startup India" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='🇮🇳'">
+                </div>
+                <div class="startup-info">
+                    <span class="startup-name">STARTUP INDIA</span>
+                    <span class="startup-id">IN-0226-9402EP</span>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+
+                <!-- More Dropdown -->
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">
+                        More <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="{{ url_for('jobs') }}">Jobs</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="{{ url_for('careers') }}">Career</a></li>
+                    </ul>
+                </li>
+
+                {% if session.get('user_id') %}
+                <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url_for('logout') }}" class="btn-login">Logout</a></li>
+                {% else %}
+                <li><a href="{{ url_for('login') }}" class="btn-login">Login</a></li>
+                <li><a href="{{ url_for('register') }}" class="btn-register">Register</a></li>
+                {% endif %}
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Toggle -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Education <span class="yellow-text" id="audience-text">All Ages</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Powering Technology Training for global Placements
+                </p>
+
+                <!-- Audience Toggle with Tab Transition -->
+                <div class="audience-toggle">
+                    <div class="toggle-container">
+                        <button class="toggle-btn active" id="kids-toggle">
+                            <i class="fas fa-child"></i> For Kids (1-10)
+                        </button>
+                        <button class="toggle-btn" id="college-toggle">
+                            <i class="fas fa-graduation-cap"></i> For College
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="{{ url_for('register') }}" class="btn-primary">Start Learning Free</a>
+                    <a href="#courses" class="btn-secondary">Explore Courses</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <i class="fas fa-laptop-code yellow-icon"></i>
+                    <h3>Interactive Learning</h3>
+                    <p>Engaging content for all ages</p>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-chart-line yellow-icon"></i>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor learning journey</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Company -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About <span class="yellow-text">Hyntrixx</span></h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Transforming Education Through Technology</h3>
+                    <p>
+                        Hyntrixx Technological and Educare Solutions is a pioneering platform
+                        dedicated to providing quality education for students of all ages.
+                        We combine innovative technology with expert-curated content to create
+                        engaging learning experiences.
+                    </p>
+                    <p>
+                        Our mission is to bridge the gap between academic curriculum and
+                        real-world applications, preparing students for future challenges
+                        while making learning enjoyable and effective.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-users fa-4x yellow-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tablet Giveaway Section - NEW -->
+    <section class="tablet-giveaway">
+        <div class="container">
+            <div class="tablet-content">
+                <div class="tablet-text">
+                    <h2><i class="fas fa-tablet-alt"></i> Free Tablets for Students!</h2>
+                    <p>Enroll in any Kids course and get a free tablet device to enhance your learning experience.</p>
+                    <ul class="tablet-features">
+                        <li><i class="fas fa-check-circle"></i> 10-inch HD Display</li>
+                        <li><i class="fas fa-check-circle"></i> 64GB Storage</li>
+                        <li><i class="fas fa-check-circle"></i> Pre-loaded educational apps</li>
+                        <li><i class="fas fa-check-circle"></i> 1-year warranty</li>
+                        <li><i class="fas fa-check-circle"></i> Free protective case</li>
+                    </ul>
+                    <a href="{{ url_for('register') }}" class="btn-primary" style="margin-top: 1.5rem;">
+
+                        <i class="fas fa-gift"></i> Claim Your Tablet
+                    </a>
+                </div>
+                <div class="tablet-animation">
+                    <div class="tablet-device">
+                        <div class="tablet-glow"></div>
+                        <div class="tablet-frame">
+                            <div class="tablet-screen">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                        </div>
+                        <div class="tablet-badge">
+                            <i class="fas fa-star"></i> FREE
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Overview Sections -->
+    <section id="courses" class="course-overview">
+        <div class="container">
+            <h2 class="section-title">Course <span class="yellow-text">Overview</span></h2>
+
+            <!-- Kids Section -->
+            <div class="course-section active" id="kids-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-child yellow-icon"></i> For Kids (Class 1-10)</h3>
+                    <p>Comprehensive curriculum aligned with school syllabus</p>
+                </div>
+
+                <!-- Class Selector -->
+                <div class="class-selector">
+                    <h4>Select Class:</h4>
+                    <div class="class-buttons">
+                        {% for i in range(1, 11) %}
+                        <a href="{{ url_for('kids_class', class_level=i) }}" class="class-btn">
+                            Class {{ i }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="center">
+                    <a href="{{ url_for('kids_home') }}" class="btn-primary">
+                        <i class="fas fa-child"></i> Explore All Kids Courses
+                    </a>
+                </div>
+            </div>
+
+            <!-- College Section -->
+            <div class="course-section" id="college-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-graduation-cap yellow-icon"></i> For College Students</h3>
+                    <p>Industry-relevant courses for engineering and technology careers</p>
+                </div>
+
+                <div class="college-categories">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4>Artificial Intelligence</h4>
+                        <p>Learn AI fundamentals and applications</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h4>Data Analytics</h4>
+                        <p>Master data analysis techniques</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h4>Data Science</h4>
+                        <p>Complete data science curriculum</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Machine Learning</h4>
+                        <p>Advanced ML algorithms and models</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4>Full Stack Development</h4>
+                        <p>Build complete web applications</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h4>Cloud Computing</h4>
+                        <p>Cloud infrastructure and deployment</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Cyber Security</h4>
+                        <p>Security fundamentals and threat protection</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4>Mobile App Development</h4>
+                        <p>iOS and Android app development</p>
+                    </div>
+                </div>
+
+                <div class="center">
+                    <a href="{{ url_for('college_home') }}" class="btn-primary">
+                        <i class="fas fa-graduation-cap"></i> Explore All College Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose <span class="yellow-text">Hyntrixx</span>?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Age-Appropriate Learning</h3>
+                    <p>Tailored content for different age groups and learning levels</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Certification</h3>
+                    <p>Recognized certificates upon course completion</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Career Support</h3>
+                    <p>Resume building and interview preparation for college students</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Flexible Learning</h3>
+                    <p>Learn at your own pace with lifetime access</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Interactive Content</h3>
+                    <p>Engaging videos, quizzes, and interactive lessons for kids</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>Industry Aligned</h3>
+                    <p>College courses designed with industry requirements</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title"><span style="color: #FFD700;">Contact</span> <span class="yellow-text">Us</span>
+            </h2>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope yellow-icon"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@hyntrixx.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone yellow-icon"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 8971506103</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt yellow-icon"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Neela Paradise, AECS Layout</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="" disabled selected>Select Interest</option>
+                                <option value="kids">Kids Courses</option>
+                                <option value="college">College Courses</option>
+                                <option value="both">Both</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <h2><span class="yellow-text">HYNTRIXX</span><span class="white-text">TECH</span></h2>
+                        <p class="tagline">Technological and Educare Solutions</p>
+                    </div>
+                    <p class="footer-about">
+                        Powering Technology Training for Global Placements.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#courses"><i class="fas fa-chevron-right"></i> Courses</a></li>
+                        <li><a href="{{ url_for('kids_home') }}"><i class="fas fa-chevron-right"></i> Kids Courses</a>
+                        </li>
+                        <li><a href="{{ url_for('college_home') }}"><i class="fas fa-chevron-right"></i> College
+                                Courses</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                        <li>
+                            <a href="{{ url_for('placement_disclaimer') }}">
+                                <i class="fas fa-chevron-right"></i> Disclaimer
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('privacy_policy') }}">
+                                <i class="fas fa-chevron-right"></i> Privacy Policy
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('terms_of_service') }}">
+                                <i class="fas fa-chevron-right"></i> Terms of Service
+                            </a>
+                        </li> 
+                        <li>
+                            <a href="{{ url_for('refund_policy') }}">
+                                <i class="fas fa-chevron-right"></i> Refund Policy
+                            </a>
+                        </li>                           
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> First Floor, Neela Paradise, 551, 60 feet RD, AECS Layout</p>
+                    <p><i class="fas fa-phone"></i> +91 8971506103</p>
+                    <p><i class="fas fa-envelope"></i> support@hyntrixx.com</p>
+                    <p><i class="fas fa-clock"></i> Mon - Fri: 9:00 AM - 6:00 PM</p>
+
+                    <div class="footer-newsletter">
+                        <h4>Subscribe to Newsletter</h4>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email address">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-links">
+                    <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a>
+                    <a href="{{ url_for('terms_of_service') }}">Terms & Conditions</a>
+
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2024 Hyntrixx Technological and Educare Solutions. All rights reserved.</p>
+                    <p>Designed with <i class="fas fa-heart" style="color: #FFD700;"></i> for learners worldwide</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+
+</body>
+
+</html>

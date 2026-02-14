@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Future Career Paths | Hyntrixx</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/jobs.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <style>
+    * {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+        padding-top: 50px;
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('index') }}" style="text-decoration:none;">
+                    <h1>
+                        <span class="yellow-text">HYNTRIXX</span>
+                        <span class="black-text">TECH</span>
+                    </h1>
+                </a>
+            </div>
+                         <div class="startup-india-badge" onclick="window.open('https://www.startupindia.gov.in/', '_blank')" title="Recognized by Startup India">
+                <div class="startup-logo">
+                    <img src="{{ url_for('static', filename='images/startup-india-logo.png') }}" 
+                         alt="Startup India" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='🇮🇳'">
+                </div>
+                <div class="startup-info">
+                    <span class="startup-name">STARTUP INDIA</span>
+                    <span class="startup-id">IN-0226-9402EP</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('explore') }}">Courses</a></li>
+                <li><a href="{{ url_for('jobs') }}" class="active">Jobs</a></li>
+
+                {% if session.get('user_id') %}
+                <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url_for('logout') }}" class="btn-login">Logout</a></li>
+                {% else %}
+                <li><a href="{{ url_for('login') }}" class="btn-login">Login</a></li>
+                <li><a href="{{ url_for('register') }}" class="btn-register">Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <section class="jobs-header">
+        <h1 style="font-weight: bold;">Future Career Paths</h1>
+        <p>See what you can become when you grow up! </p>
+    </section>
+    <!-- JOB LIST -->
+    <section class="jobs-container">
+
+        <!-- Job 1 -->
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Data Centre Engineering Operations</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+
+                <!-- <div class="company-icon">
+                    <i class="fab fa-amazon"></i>
+                </div> -->
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Mumbai</span>
+                <span><i class="fas fa-calendar"></i> 13 Feb 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Join Amazon and work on large-scale cloud infrastructure and data centre operations.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+
+                <a href="https://www.amazon.jobs/en/jobs/3180559/data-centre-engineering-operations-data-centre-engineering-operations"
+                    target="_blank" class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <!-- Job 2 -->
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Support Engineer, IES RCX</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+
+                <!-- <div class="company-icon">
+                    <i class="fab fa-amazon"></i>
+                </div> -->
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Gurugram</span>
+                <span><i class="fas fa-calendar"></i> 30 Jan 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Build scalable solutions and provide engineering support for Amazon internal systems.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+
+                <a href="https://www.amazon.jobs/en/jobs/3170297/support-engineer-ies-rcx" target="_blank"
+                    class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <!-- Job 3 -->
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Regional Safety Engineer</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+
+                <!-- <div class="company-icon">
+                    <i class="fab fa-amazon"></i>
+                </div> -->
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Mumbai</span>
+                <span><i class="fas fa-calendar"></i> 13 Feb 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Ensure operational safety, compliance and risk management across Amazon facilities.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+
+                <a href="https://www.amazon.jobs/en/jobs/3180542/regional-safety-engineer-mumbai-data-center-health-and-safety"
+                    target="_blank" class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <!-- Job 4 -->
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">System Development Engineer</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+
+                <!-- <div class="company-icon">
+                    <i class="fab fa-amazon"></i>
+                </div> -->
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Bengaluru</span>
+                <span><i class="fas fa-calendar"></i> 12 Jan 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Develop large-scale distributed systems and build robust backend services.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+
+                <a href="https://www.amazon.jobs/en/jobs/3156861/system-developement-engineer-xb-se-team"
+                    target="_blank" class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <!-- Job 5 -->
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Reliability & Maintenance Engineer</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+
+                <!-- <div class="company-icon">
+                    <i class="fab fa-amazon"></i>
+                </div> -->
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Delhi</span>
+                <span><i class="fas fa-calendar"></i> 12 Feb 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Maintain and optimize engineering systems ensuring reliability and performance.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+
+                <a href="https://www.amazon.jobs/en/jobs/3179484/reliability-maintenance-engineer" target="_blank"
+                    class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+        <!-- Job-6 -->
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Support Engineer, IES RCX</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Gurugram</span>
+                <span><i class="fas fa-calendar"></i> 30 Jan 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Work on enterprise support and cloud services for Amazon internal systems.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+                <a href="https://www.amazon.jobs/en/jobs/3170297/support-engineer-ies-rcx" target="_blank"
+                    class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+        <!-- Job-7 -->
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Regional Safety Engineer</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Mumbai</span>
+                <span><i class="fas fa-calendar"></i> 13 Feb 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Ensure workplace and infrastructure safety across Amazon data center facilities.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+                <a href="https://www.amazon.jobs/en/jobs/3180542/regional-safety-engineer-mumbai-data-center-health-and-safety"
+                    target="_blank" class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">System Development Engineer</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Bengaluru</span>
+                <span><i class="fas fa-calendar"></i> 12 Jan 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Develop scalable systems and cloud-based solutions for large-scale services.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+                <a href="https://www.amazon.jobs/en/jobs/3156861/system-developement-engineer-xb-se-team"
+                    target="_blank" class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Reliability & Maintenance Engineer</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Delhi</span>
+                <span><i class="fas fa-calendar"></i> 12 Feb 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Manage reliability, maintenance, and operational excellence in infrastructure.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+                <a href="https://www.amazon.jobs/en/jobs/3179484/reliability-maintenance-engineer" target="_blank"
+                    class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Language Engineer - AI Data Services</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Hyderabad</span>
+                <span><i class="fas fa-calendar"></i> 18 Dec 2025</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Work on AI, machine learning, and natural language processing systems.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+                <a href="https://www.amazon.jobs/en/jobs/3145654/language-engineer-artificial-general-intelligence-data-services"
+                    target="_blank" class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Data Centre Linux & HW Engineer</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Hyderabad</span>
+                <span><i class="fas fa-calendar"></i> 12 Feb 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Work on Linux systems, hardware infrastructure, and data center operations.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+                <a href="https://www.amazon.jobs/en/jobs/3179485/data-centre-linux-hw-engineer-india-data-center-operations"
+                    target="_blank" class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Support Engineer - Payment Orchestration</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Hyderabad</span>
+                <span><i class="fas fa-calendar"></i> 30 Jan 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Support financial and payment systems ensuring smooth transaction processing.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+                <a href="https://www.amazon.jobs/en/jobs/3170860/support-engineer-payment-orchestration-planning-finance-technology"
+                    target="_blank" class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Support Engineer III - Benefits Technology</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Hyderabad</span>
+                <span><i class="fas fa-calendar"></i> 26 Jan 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Maintain and optimize benefits platforms and internal HR technology systems.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+                <a href="https://www.amazon.jobs/en/jobs/3166444/support-engineer-iii-benefits-experience-technology-bxt"
+                    target="_blank" class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Project Engineer</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Gurugram</span>
+                <span><i class="fas fa-calendar"></i> 11 Feb 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Manage engineering projects and ensure efficient infrastructure deployment.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+                <a href="https://www.amazon.jobs/en/jobs/3178608/project-engineer-opseng" target="_blank"
+                    class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Solutions Engineer</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Bengaluru</span>
+                <span><i class="fas fa-calendar"></i> 11 Feb 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Design and implement scalable solutions for Amazon’s enterprise clients.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+                <a href="https://www.amazon.jobs/en/jobs/3178607/solutions-engineer-in-solutions-engineering-team"
+                    target="_blank" class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Support Engineer - Chronicle</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Chennai</span>
+                <span><i class="fas fa-calendar"></i> 11 Feb 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Work on security analytics and monitoring platforms for enterprise systems.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+                <a href="https://www.amazon.jobs/en/jobs/3178455/support-engineer-chronicle" target="_blank"
+                    class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Support Engineer III - Payment Services</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Bengaluru</span>
+                <span><i class="fas fa-calendar"></i> 10 Feb 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Ensure reliability of payment platforms and customer transaction services.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+                <a href="https://www.amazon.jobs/en/jobs/3177826/support-engineer-iii-payment-services" target="_blank"
+                    class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+
+        <div class="job-card">
+            <div class="job-top">
+                <div>
+                    <h3 class="job-title">Systems Dev Engineer 1</h3>
+                    <p class="company-name">Amazon</p>
+                </div>
+            </div>
+
+            <div class="job-details">
+                <span><i class="fas fa-map-marker-alt"></i> Bengaluru</span>
+                <span><i class="fas fa-calendar"></i> 10 Feb 2026</span>
+                <span><i class="fas fa-briefcase"></i> Full Time</span>
+            </div>
+
+            <p class="job-desc">
+                Build scalable distributed systems and backend services for Amazon platforms.
+            </p>
+
+            <div class="job-footer">
+                <span class="active-tag">Actively Hiring</span>
+                <a href="https://www.amazon.jobs/en/jobs/3178101/systems-dev-engineer-1-7750-selling-partner-financial-technology"
+                    target="_blank" class="apply-btn">
+                    Apply now →
+                </a>
+            </div>
+        </div>
+
+    </section>
+</body>
+
+</html>

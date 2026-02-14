@@ -1,0 +1,643 @@
+/* Responsive Design for All Pages */
+
+/* ===== GENERAL MOBILE FIXES ===== */
+@media (max-width: 768px) {
+    /* Fix horizontal scrolling */
+    html, body {
+        overflow-x: hidden;
+        width: 100%;
+    }
+    
+    .container {
+        padding: 0 20px;
+        width: 100%;
+    }
+    
+    /* Fix text sizes */
+    h1 {
+        font-size: 2rem !important;
+    }
+    
+    h2 {
+        font-size: 1.8rem !important;
+    }
+    
+    h3 {
+        font-size: 1.3rem !important;
+    }
+    
+    p {
+        font-size: 0.95rem !important;
+    }
+}
+
+/* ===== NAVIGATION FIXES ===== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.8rem 0;
+    }
+    
+    .logo h1 {
+        font-size: 1.4rem !important;
+    }
+    
+    .tagline {
+        font-size: 0.7rem !important;
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 80%;
+        height: 100vh;
+        background: #000;
+        flex-direction: column;
+        padding: 2rem;
+        transition: all 0.4s ease;
+        z-index: 1000;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    }
+    
+    .nav-links.show {
+        left: 0;
+    }
+    
+    .nav-links li {
+        margin: 1rem 0;
+        width: 100%;
+    }
+    
+    .nav-links a {
+        display: block;
+        padding: 0.8rem 1rem;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .mobile-menu {
+        display: block !important;
+        font-size: 1.5rem;
+        color: #FFD700;
+        cursor: pointer;
+        z-index: 1001;
+    }
+}
+
+/* ===== HERO SECTION FIXES ===== */
+@media (max-width: 768px) {
+    .hero {
+        padding: 7rem 0 3rem;
+        text-align: center;
+    }
+    
+    .hero-content {
+        max-width: 100%;
+    }
+    
+    .hero-title {
+        font-size: 2.2rem !important;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem !important;
+    }
+    
+    .hero-image {
+        display: none;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+    }
+    
+    .hero-buttons a {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Audience Toggle */
+    .toggle-container {
+        flex-direction: column;
+        width: 100%;
+        border-radius: 30px;
+    }
+    
+    .toggle-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 1rem;
+    }
+}
+
+/* ===== KIDS PAGE FIXES ===== */
+@media (max-width: 768px) {
+    /* Class Grid */
+    .class-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem;
+    }
+    
+    .class-card {
+        padding: 1.5rem;
+    }
+    
+    .class-number {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    /* Subjects Grid */
+    .subjects-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .subject-card-large {
+        padding: 1.5rem;
+    }
+    
+    .subject-tags {
+        gap: 0.4rem;
+    }
+    
+    .puc-tag, .tag {
+        padding: 0.3rem 0.8rem;
+        font-size: 0.7rem;
+    }
+    
+    /* Tablet Giveaway */
+    .tablet-content {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .tablet-text {
+        text-align: center;
+    }
+    
+    .tablet-device {
+        width: 220px;
+        height: 300px;
+    }
+    
+    .tablet-badge {
+        font-size: 0.8rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* ===== COLLEGE PAGE FIXES ===== */
+@media (max-width: 768px) {
+    /* Header */
+    .college-header h1 {
+        font-size: 2rem !important;
+    }
+    
+    /* Categories Grid */
+    .categories-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem;
+    }
+    
+    .category-card.large {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 1.5rem;
+    }
+    
+    .category-card {
+        padding: 1.5rem;
+    }
+    
+    /* Filter Section */
+    .filter-card {
+        padding: 1.5rem;
+    }
+    
+    .filter-controls {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .search-wrapper {
+        width: 100%;
+    }
+    
+    .filter-dropdowns {
+        flex-direction: column;
+        width: 100%;
+        gap: 1rem;
+    }
+    
+    .custom-select {
+        width: 100%;
+    }
+    
+    .custom-select select {
+        width: 100%;
+    }
+    
+    .filter-stats {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    /* College Courses Grid */
+    .college-courses-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem;
+    }
+    
+    .college-course-card {
+        margin: 0;
+    }
+    
+    .course-syllabus-preview {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .course-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .course-footer {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .btn-view-details {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Center buttons */
+    .center {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .btn-puc, .btn-primary.btn-large {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ===== PUC PAGE FIXES ===== */
+@media (max-width: 768px) {
+    .puc-hero h1 {
+        font-size: 2rem !important;
+    }
+    
+    .puc-year-block {
+        padding: 1.5rem;
+    }
+    
+    .puc-cards-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem;
+    }
+    
+    .puc-subject-card {
+        flex-direction: column;
+    }
+    
+    .puc-subject-icon {
+        width: 100%;
+        height: 100px;
+        border-radius: 15px 15px 0 0;
+    }
+    
+    .puc-subject-content {
+        padding: 1.5rem;
+    }
+    
+    .puc-subject-tags {
+        gap: 0.4rem;
+    }
+    
+    .puc-subject-tag {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+    }
+    
+    .puc-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+
+/* ===== MODAL FIXES ===== */
+@media (max-width: 768px) {
+    .modal-content-large {
+        width: 95%;
+        padding: 1.5rem;
+        margin: 1rem auto;
+    }
+    
+    .detail-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding-right: 0;
+    }
+    
+    .detail-header h2 {
+        font-size: 1.5rem !important;
+    }
+    
+    .price-tag {
+        font-size: 1.5rem !important;
+        padding: 0.5rem 1rem;
+    }
+    
+    .syllabus-container {
+        grid-template-columns: 1fr !important;
+        gap: 1rem;
+    }
+    
+    .topic-list {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .project-list {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .month-header {
+        padding: 1rem;
+    }
+    
+    .month-content {
+        padding: 1rem;
+    }
+    
+    .month-title {
+        font-size: 1.1rem !important;
+    }
+    
+    .capstone-project {
+        padding: 0.8rem;
+    }
+    
+    .detail-footer .btn-large {
+        width: 100%;
+    }
+}
+
+/* ===== AUTH MODAL FIXES ===== */
+@media (max-width: 768px) {
+    .auth-modal-content {
+        width: 95%;
+        padding: 1.5rem;
+    }
+    
+    .auth-tabs {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .auth-tab {
+        width: 100%;
+    }
+    
+    .social-login {
+        flex-direction: column;
+    }
+    
+    .btn-social {
+        width: 100%;
+    }
+    
+    .form-options {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+}
+
+/* ===== DASHBOARD FIXES ===== */
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+    
+    .dashboard-main {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .welcome-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+    }
+    
+    .welcome-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .welcome-actions button,
+    .welcome-actions a {
+        width: 100%;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .stat-card {
+        padding: 1rem;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .stat-content h3 {
+        font-size: 1.2rem;
+    }
+    
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .course-card {
+        flex-direction: column;
+    }
+    
+    .deadline-item {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ===== FOOTER FIXES ===== */
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem;
+    }
+    
+    .footer-col {
+        text-align: center;
+    }
+    
+    .footer-col h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .footer-social {
+        justify-content: center;
+    }
+    
+    .footer-col ul li a {
+        justify-content: center;
+    }
+    
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    .newsletter-form button {
+        width: 100%;
+    }
+    
+    .footer-bottom-links {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* ===== SMALL PHONES (480px and below) ===== */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8rem !important;
+    }
+    
+    h2 {
+        font-size: 1.5rem !important;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .class-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .class-btn {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .course-tags {
+        flex-wrap: wrap;
+    }
+    
+    .tag {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.5rem;
+    }
+    
+    /* Touch-friendly buttons */
+    button, .btn-primary, .btn-secondary, .btn-class, .btn-view-details {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Better spacing for touch */
+    .nav-links a {
+        padding: 12px;
+    }
+    
+    .form-group input {
+        padding: 12px;
+    }
+}
+
+/* ===== LANDSCAPE MODE FIXES ===== */
+@media (max-height: 600px) and (orientation: landscape) {
+    .modal-content-large {
+        margin: 0.5rem auto;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+    
+    .nav-links {
+        padding: 1rem;
+    }
+    
+    .nav-links li {
+        margin: 0.5rem 0;
+    }
+}
+
+/* ===== TABLET FIXES (768px to 1024px) ===== */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .college-courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .class-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .subjects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .puc-courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .hero-image {
+        display: none;
+    }
+}
+
+/* ===== TOUCH DEVICE OPTIMIZATIONS ===== */
+@media (hover: none) and (pointer: coarse) {
+    /* Remove hover effects on touch devices */
+    .course-card:hover,
+    .class-card:hover,
+    .feature-card:hover,
+    .puc-subject-card:hover {
+        transform: none;
+    }
+    
+    /* Add active states instead */
+    .course-card:active,
+    .class-card:active,
+    .feature-card:active,
+    .puc-subject-card:active {
+        transform: scale(0.98);
+    }
+    
+    /* Increase tap targets */
+    button, a, .clickable {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}

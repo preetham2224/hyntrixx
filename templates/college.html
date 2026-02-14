@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Courses | Hyntrixx Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/college.css') }}">
+    <style>
+        /* Additional styles to ensure proper navbar spacing */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: #000;
+        }
+        
+        body {
+            padding-top: 80px; /* Adjust based on your navbar height */
+        }
+        
+        .google-cloud-featured {
+            margin-top: 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Google Cloud Featured Section */
+        .google-cloud-featured {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            padding: 3rem 0;
+            border-bottom: 3px solid #FFD700;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .google-cloud-featured::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(66, 133, 244, 0.05) 0%, transparent 70%);
+            animation: rotate 60s linear infinite;
+            pointer-events: none;
+        }
+        
+        .google-cloud-featured::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4285F4, #FFD700, #4285F4, transparent);
+            animation: shimmer 3s linear infinite;
+        }
+        
+        .google-cloud-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .google-cloud-badge {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-tag {
+            background: linear-gradient(135deg, #FFD700, #e66b00);
+            color: #000;
+            padding: 0.6rem 2rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 20px rgba(66, 133, 244, 0.3);
+            animation: pulse 2s infinite;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .google-cloud-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .google-cloud-text {
+            flex: 2;
+        }
+        
+        .google-cloud-text h2 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        .google-logo-wrapper {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .google-cloud-logo {
+            height: 40px;
+            width: auto;
+            filter: none;
+        }
+
+        
+        .google-cloud-logo:hover {
+            transform: scale(1.05);
+            filter: brightness(1) invert(0);
+        }
+        
+        .google-cloud-feature-badge {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .featured-badge {
+            background: linear-gradient(135deg, #FFD700, #e66b00);
+            color: #000;
+            padding: 1.5rem 2rem;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(66, 133, 244, 0.3);
+            border: 2px solid #FFD700;
+            position: relative;
+            overflow: hidden;
+            min-width: 250px;
+        }
+        
+        .featured-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s linear infinite;
+        }
+        
+        .featured-badge i {
+            font-size: 2rem;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+            display: block;
+            animation: starPulse 2s infinite;
+        }
+        
+        .featured-badge span {
+            display: block;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 0.3rem;
+        }
+        
+        .featured-badge strong {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .google-cloud-stats {
+            display: flex;
+            justify-content: space-around;
+            gap: 2rem;
+            margin-top: 2rem;
+            padding: 2rem 0 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+        }
+        
+        .google-cloud-stats .stat-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.2rem 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .google-cloud-stats .stat-item:hover {
+            transform: translateY(-5px);
+            border-color: #FFD700;
+            background: rgba(66, 133, 244, 0.1);
+        }
+        
+        .google-cloud-stats .stat-number {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #FFD700;
+            margin-bottom: 0.3rem;
+            background: linear-gradient(135deg, #FFD700, #4285F4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .google-cloud-stats .stat-label {
+            display: block;
+            color: #ccc;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        /* Animations */
+        @keyframes starPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .google-cloud-main {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .google-cloud-text h2 {
+                font-size: 1.5rem;
+            }
+            
+            .google-cloud-feature-badge {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .featured-badge {
+                width: 100%;
+            }
+            
+            .google-cloud-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .google-cloud-stats .stat-item {
+                width: 100%;
+            }
+            
+            .google-logo-wrapper {
+                display: block;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .feature-tag {
+                font-size: 0.8rem;
+                padding: 0.4rem 1rem;
+            }
+            
+            .google-cloud-text h2 {
+                font-size: 1.2rem;
+            }
+            
+            .featured-badge {
+                padding: 1rem;
+            }
+            
+            .featured-badge strong {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><span class="yellow-text">HYNTRIXX</span><span class="black-text">TECH</span></h1>
+                <p class="tagline">Technological and Educare Solutions</p>
+            </div>
+                         <div class="startup-india-badge" onclick="window.open('https://www.startupindia.gov.in/', '_blank')" title="Recognized by Startup India">
+                <div class="startup-logo">
+                    <img src="{{ url_for('static', filename='images/startup-india-logo.png') }}" 
+                         alt="Startup India" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='🇮🇳'">
+                </div>
+                <div class="startup-info">
+                    <span class="startup-name">STARTUP INDIA</span>
+                    <span class="startup-id">IN-0226-9402EP</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('kids_home') }}">Kids</a></li>
+                <li><a href="{{ url_for('college_home') }}" class="active">College</a></li>
+                <li><a href="{{ url_for('preuniversity') }}">PUC</a></li>
+                {% if session.get('user_id') %}
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('logout') }}" class="btn-login">Logout</a></li>
+                {% else %}
+                    <li><a href="#" class="btn-login" onclick="showAuthModal('login')">Login</a></li>
+                    <li><a href="#" class="btn-register" onclick="showAuthModal('register')">Register</a></li>
+                {% endif %}
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- NEW: Google Cloud Featured Section (Below Navbar) -->
+    <section class="google-cloud-featured">
+        <div class="container">
+            <div class="google-cloud-content">
+                <div class="google-cloud-badge">
+                    <span class="feature-tag"> First time in India</span>
+                </div>
+                
+                <div class="google-cloud-main">
+                    <div class="google-cloud-text">
+                        <h2>The course curriculums are completely aligned with</h2>
+                        <div class="google-logo-wrapper">
+                            <img src="{{ url_for('static', filename='images/google.png') }}"
+                                alt="Google Cloud"
+                                class="google-cloud-logo">
+
+                                
+                        </div>
+                    </div>
+                    
+                    <div class="google-cloud-feature-badge">
+                        <div class="featured-badge">
+                            <i class="fas fa-star"></i>
+                            <span>Featured at</span>
+                            <strong>Google Cloud Platform Program</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="google-cloud-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Google Cloud Certified Courses</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Aligned with GCP Curriculum</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">10,000+</span>
+                        <span class="stat-label">Free GCP Credits for Students</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- College Header -->
+    <section class="college-header">
+        <div class="container">
+            <h1>College & Professional Courses</h1>
+            <p>Industry-relevant courses for engineering and technology careers</p>
+            <p class="subtitle">2-Month Intensive Program | Industry Training + Capstone Projects</p>
+        </div>
+    </section>
+
+    <!-- Rest of your college.html content remains exactly the same -->
+    <!-- Course Categories Section, Filter Section, Professional Programs Grid, etc. -->
+    
+    <!-- ... (keep all your existing code below) ... -->
+
+    <!-- Course Filter Section - Redesigned -->
+    <section class="course-filter-section">
+        <div class="container">
+            <div class="filter-card">
+                <div class="filter-header">
+                    <h3><i class="fas fa-search"></i> Find Your Perfect Course</h3>
+                    <p>Browse through our industry-aligned programs</p>
+                </div>
+                <div class="filter-controls">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="course-search" placeholder="Search courses by title, category, or instructor...">
+                    </div>
+                    <div class="filter-dropdowns">
+                        <div class="custom-select">
+                            <select id="level-filter">
+                                <option value="">All Levels</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="custom-select">
+                            <select id="category-filter">
+                                <option value="">All Categories</option>
+                                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                                <option value="Data Analytics">Data Analytics</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Machine Learning">Machine Learning</option>
+                                <option value="Full Stack Development">Full Stack Development</option>
+                                <option value="Cloud Computing">Cloud Computing</option>
+                                <option value="Cyber Security">Cyber Security</option>
+                                <option value="Mobile App Development">Mobile App Development</option>
+                                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="filter-stats">
+                    <span><i class="fas fa-book"></i> <span id="course-count">{{ college_courses|length if college_courses else 0 }}</span> courses available</span>
+                    <button class="btn-reset" onclick="resetFilters()"><i class="fas fa-undo-alt"></i> Reset Filters</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All College Courses Grid -->
+    <section class="college-courses-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Professional <span class="yellow-text">Programs</span></h2>
+                <p class="section-subtitle">2-Month intensive training with industry experts</p>
+            </div>
+            
+            <!-- Courses Grid -->
+            <div class="college-courses-grid" id="college-courses-container">
+                {% if college_courses %}
+                    {% for category, courses in college_courses.items() %}
+                        {% for course in courses %}
+                        <div class="college-course-card" data-category="{{ course.category }}" data-level="{{ course.level }}">
+                            <div class="course-badge">2 Months</div>
+                            <div class="course-image">
+                                <i class="fas fa-{% if 'AI' in course.category or 'Artificial' in course.category %}robot
+                                           {% elif 'Data' in course.category %}database
+                                           {% elif 'Machine' in course.category %}brain
+                                           {% elif 'Web' in course.category or 'Full' in course.category %}code
+                                           {% elif 'Cloud' in course.category %}cloud
+                                           {% elif 'Cyber' in course.category %}shield-alt
+                                           {% elif 'Mobile' in course.category %}mobile-alt
+                                           {% else %}laptop-code{% endif %}"></i>
+                                <span class="course-level-badge">{{ course.level }}</span>
+                            </div>
+                            <div class="course-content">
+                                <span class="course-category">{{ course.category }}</span>
+                                <h3 class="course-title">{{ course.title }}</h3>
+                                <p class="course-description">{{ course.description[:100] }}...</p>
+                                
+                                <!-- 2-Month Syllabus Preview -->
+                                <div class="course-syllabus-preview">
+                                    <div class="syllabus-month">
+                                        <span class="month-badge month-1">Month 1</span>
+                                        <span class="syllabus-tag">Industry Training</span>
+                                    </div>
+                                    <div class="syllabus-month">
+                                        <span class="month-badge month-2">Month 2</span>
+                                        <span class="syllabus-tag">Capstone Project</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="course-meta">
+                                    <div class="course-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span>{{ course.rating }}</span>
+                                    </div>
+                                    <div class="course-price">₹ 12,990</div>
+                                </div>
+                                <div class="course-footer">
+                                    <span class="course-duration"><i class="fas fa-calendar-alt"></i> 2 Months</span>
+                                    <button class="btn-view-details"onclick="{% if session.get('user_id') %}showCourseDetails('{{ course.category|lower|replace(' ', '-') }}'){% else %}showAuthModal('login'){% endif %}">
+                                   
+                                        View Syllabus <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% endfor %}
+                {% else %}
+                    <div class="no-courses">
+                        <i class="fas fa-graduation-cap fa-4x"></i>
+                        <h3>No courses found</h3>
+                        <p>Check back later for new courses</p>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="center" style="margin-top: 3rem; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-primary btn-large" onclick="{% if session.get('user_id') %}window.location.href='{{ url_for('college_home') }}'{% else %}showAuthModal('login'){% endif %}">
+                    <i class="fas fa-graduation-cap"></i> Explore All College Courses
+                </button>
+                
+                <a href="{{ url_for('preuniversity') }}" class="btn-puc">
+                    <i class="fas fa-book-open"></i> Pre-University Courses
+                    <span style="background: rgba(255,255,255,0.2); padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.8rem; margin-left: 0.5rem;">1st & 2nd PUC</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Details Modal -->
+    <div id="courseDetailsModal" class="course-details-modal">
+        <div class="modal-content-large">
+            <span class="close-modal">&times;</span>
+            <div id="modal-course-content"></div>
+        </div>
+    </div>
+
+    <!-- College Features -->
+    <section class="college-features">
+        <div class="container">
+            <h2 class="section-title", style="color: #FFD700;">Why Choose Our <span class="yellow-text">2-Month Programs</span></h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>Industry Training</h3>
+                    <p>Month 1: Learn from industry experts with real-world case studies</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3>Capstone Projects</h3>
+                    <p>Month 2: Build 2 industry-level projects for your portfolio</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Expert Mentors</h3>
+                    <p>1-on-1 mentorship from senior industry professionals</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Dual Certification</h3>
+                    <p>Get certified for both training completion and project work</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Placement Statistics -->
+    <section class="placement-stats">
+        <div class="container">
+            <h2 class="section-title">Placement <span class="yellow-text">Statistics</span></h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3 class="stat-number">95%</h3>
+                    <p>Placement Rate</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number">₹12 LPA</h3>
+                    <p>Average Package</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number">200+</h3>
+                    <p>Hiring Partners</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="stat-number">50+</h3>
+                    <p>FAANG Placements</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <h2><span class="yellow-text">HYNTRIXX</span><span class="white-text">TECH</span></h2>
+                        <p class="tagline">Technological and Educare Solutions</p>
+                    </div>
+                    <p class="footer-about">
+                        Preparing students for successful tech careers through industry-relevant 2-month intensive programs.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="{{ url_for('kids_home') }}"><i class="fas fa-chevron-right"></i> Kids Courses</a></li>
+                        <li><a href="{{ url_for('college_home') }}"><i class="fas fa-chevron-right"></i> College Courses</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                        <li>
+                            <a href="{{ url_for('placement_disclaimer') }}">
+                                <i class="fas fa-chevron-right"></i> Disclaimer
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('privacy_policy') }}">
+                                <i class="fas fa-chevron-right"></i> Privacy Policy
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('terms_of_service') }}">
+                                <i class="fas fa-chevron-right"></i> Terms of Service
+                            </a>
+                        </li> 
+                        <li>
+                            <a href="{{ url_for('refund_policy') }}">
+                                <i class="fas fa-chevron-right"></i> Refund Policy
+                            </a>
+                        </li>                           
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> support@hyntrixx.com</p>
+                    <p><i class="fas fa-phone"></i> +91 8971506103</p>
+                    <p><i class="fas fa-clock"></i> Support: 24/7</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2024 Hyntrixx Technological and Educare Solutions. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="auth-close">&times;</span>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+            </div>
+            <!-- Login and Register forms same as before -->
+            <div id="loginForm" class="auth-form active">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="login-email" required placeholder="Enter your email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="login-password" required placeholder="Enter your password">
+                            <i class="fas fa-eye toggle-password" onclick="togglePassword('login-password')"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-auth">Login</button>
+                </form>
+            </div>
+            
+            <div id="registerForm" class="auth-form">
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="register-name" required placeholder="Enter your full name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="register-email" required placeholder="Enter your email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="register-password" required placeholder="Create a password">
+                            <i class="fas fa-eye toggle-password" onclick="togglePassword('register-password')"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">Confirm Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="register-confirm" required placeholder="Confirm your password">
+                            <i class="fas fa-eye toggle-password" onclick="togglePassword('register-confirm')"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-auth">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Copy all the auth modal functions from previous implementation
+        
+        // Course Details Data
+        const courseSyllabus = {
+                    'artificial-intelligence': {
+                        title: 'Artificial Intelligence',
+                        modules: [
+                            'Module 1: AI foundations',
+                            'Module 2: ML fundamentals',
+                            'Module 3: Supervised learning',
+                            'Module 4: Unsupervised learning',
+                            'Module 5: Deep learning basics',
+                            'Module 6: Advanced neural networks',
+                            'Module 7: Natural language processing',
+                            'Module 8: Reinforcement learning',
+                            'Module 9: Advanced AI techniques',
+                            'Module 10: AI industry applications',
+                            'Module 11: AI deployment',
+                            'Module 12: Ethical AI'
+                        ],
+                        projects: [
+                            'Build an AI-powered chatbot',
+                            'Image classification system',
+                            'Predictive analytics model',
+                            'NLP sentiment analysis tool'
+                        ],
+                        outcomes: [
+                            'Master AI and ML fundamentals',
+                            'Build 4 real-world AI projects',
+                            'Deploy AI models in production',
+                            'Industry-recognized certification'
+                        ]
+                    },
+                    'data-analytics': {
+                        title: 'Data Analytics',
+                        modules: [
+                            'Module 1: Intro to data analysis & Python setup',
+                            'Module 2: NumPy basics',
+                            'Module 3: Pandas data handling',
+                            'Module 4: Data cleaning & statistics',
+                            'Module 5: Matplotlib visualizations',
+                            'Module 6: Power BI basics',
+                            'Module 7: Data modeling & DAX',
+                            'Module 8: Advanced BI features',
+                            'Module 9: ML basics',
+                            'Module 10: Time-series analytics',
+                            'Module 11: Python in Power BI',
+                            'Module 12: Dashboards & report publishing'
+                        ],
+                        projects: [
+                            'Sales analytics dashboard',
+                            'Customer segmentation analysis',
+                            'Financial data visualization',
+                            'Real-time analytics pipeline'
+                        ],
+                        outcomes: [
+                            'Master Python for data analysis',
+                            'Create interactive Power BI dashboards',
+                            'Analyze real-world datasets',
+                            'Data analytics certification'
+                        ]
+                    },
+                    'data-science': {
+                        title: 'Data Science',
+                        modules: [
+                            'Module 1: Python fundamentals',
+                            'Module 2: Data structures & NumPy',
+                            'Module 3: Data cleaning',
+                            'Module 4: DataFrame operations',
+                            'Module 5: Visualization basics',
+                            'Module 6: EDA techniques',
+                            'Module 7: Statistics & probability',
+                            'Module 8: Regression models',
+                            'Module 9: Supervised learning',
+                            'Module 10: Clustering',
+                            'Module 11: Neural networks',
+                            'Module 12: NLP & big data'
+                        ],
+                        projects: [
+                            'Predictive modeling for business',
+                            'Customer churn prediction',
+                            'Recommendation system',
+                            'Big data analytics pipeline'
+                        ],
+                        outcomes: [
+                            'Complete data science workflow',
+                            'Build ML models from scratch',
+                            'Deploy data science solutions',
+                            'Data science certification'
+                        ]
+                    },
+                    'machine-learning': {
+                        title: 'Machine Learning',
+                        modules: [
+                            'Module 1: ML concepts & applications',
+                            'Module 2: Data preprocessing & features',
+                            'Module 3: Regression models',
+                            'Module 4: Classification models',
+                            'Module 5: Python ML libraries',
+                            'Module 6: Ensemble methods',
+                            'Module 7: Clustering techniques',
+                            'Module 8: Neural networks intro',
+                            'Module 9: Text analytics',
+                            'Module 10: CNN & image processing',
+                            'Module 11: Visualization & dashboards',
+                            'Module 12: Reinforcement learning basics'
+                        ],
+                        projects: [
+                            'Stock price prediction',
+                            'Image classification system',
+                            'Customer segmentation',
+                            'Recommendation engine'
+                        ],
+                        outcomes: [
+                            'Master ML algorithms',
+                            'Build production-ready ML models',
+                            'Deploy ML applications',
+                            'Machine learning certification'
+                        ]
+                    },
+                    'full-stack-development': {
+                        title: 'Full Stack Development',
+                        modules: [
+                            'Module 1: Frontend basics',
+                            'Module 2: OOP & Java basics',
+                            'Module 3: UI layouts & navigation',
+                            'Module 4: APIs & security',
+                            'Module 5: Databases & storage',
+                            'Module 6: Async tasks & services',
+                            'Module 7: Kotlin introduction',
+                            'Module 8: UI testing & design',
+                            'Module 9: Jetpack Compose',
+                            'Module 10: Firebase & integrations',
+                            'Module 11: Performance optimization',
+                            'Module 12: Deployment & final project'
+                        ],
+                        projects: [
+                            'E-commerce application',
+                            'Social media dashboard',
+                            'Task management system',
+                            'Real-time chat application'
+                        ],
+                        outcomes: [
+                            'Build full-stack applications',
+                            'Master frontend and backend',
+                            'Deploy to production',
+                            'Full-stack certification'
+                        ]
+                    },
+                    'cloud-computing': {
+                        title: 'Cloud Computing',
+                        modules: [
+                            'Module 1: Introduction to Cloud & Deployment Models',
+                            'Module 2: AWS / Azure / GCP Fundamentals',
+                            'Module 3: Virtual Machines & Compute Services',
+                            'Module 4: Storage Services (S3, Blob, Buckets)',
+                            'Module 5: Networking Basics (VPC, Load Balancer)',
+                            'Module 6: Identity & Access Management (IAM)',
+                            'Module 7: Containers & Docker',
+                            'Module 8: CI/CD Pipelines',
+                            'Module 9: Serverless (Lambda / Functions)',
+                            'Module 10: Monitoring & Security Best Practices'
+                        ],
+                        projects: [
+                            'Deploy scalable web application',
+                            'Serverless API architecture',
+                            'Multi-cloud infrastructure',
+                            'DevOps pipeline automation'
+                        ],
+                        outcomes: [
+                            'Master cloud platforms',
+                            'Build scalable infrastructure',
+                            'Implement CI/CD pipelines',
+                            'Cloud computing certification'
+                        ]
+                    },
+                    'cyber-security': {
+                        title: 'Cyber Security',
+                        modules: [
+                            'Module 1: Introduction to Cyber Security & Threat Landscape',
+                            'Module 2: Networking Fundamentals for Security',
+                            'Module 3: Operating System Security (Linux & Windows)',
+                            'Module 4: Cryptography Basics',
+                            'Module 5: Web Application Security',
+                            'Module 6: Ethical Hacking Fundamentals',
+                            'Module 7: Vulnerability Assessment & Penetration Testing',
+                            'Module 8: Security Tools (Nmap, Wireshark, Metasploit)',
+                            'Module 9: Cloud Security Basics',
+                            'Module 10: Incident Response & Risk Management'
+                        ],
+                        projects: [
+                            'Network security assessment',
+                            'Web application penetration testing',
+                            'Security audit and reporting',
+                            'Incident response simulation'
+                        ],
+                        outcomes: [
+                            'Master security fundamentals',
+                            'Perform penetration testing',
+                            'Implement security controls',
+                            'Cyber security certification'
+                        ]
+                    },
+                    'flutter': {
+                        title: 'Flutter Development',
+                        modules: [
+                            'Module 1: Introduction to Flutter & Dart',
+                            'Module 2: Dart Programming Fundamentals',
+                            'Module 3: Flutter UI Basics (Widgets, Layouts)',
+                            'Module 4: Navigation & Routing',
+                            'Module 5: State Management (Provider / Riverpod)',
+                            'Module 6: API Integration & JSON Handling',
+                            'Module 7: Firebase Integration',
+                            'Module 8: Local Storage (SQLite, SharedPreferences)',
+                            'Module 9: Animations & Responsive Design',
+                            'Module 10: App Deployment (Android & iOS)'
+                        ],
+                        projects: [
+                            'E-commerce mobile app',
+                            'Social media clone',
+                            'Food delivery application',
+                            'Portfolio showcase app'
+                        ],
+                        outcomes: [
+                            'Build cross-platform apps',
+                            'Master Flutter widgets',
+                            'Deploy to App Store & Play Store',
+                            'Flutter development certification'
+                        ]
+                    },
+                    'human-resource': {
+                        title: 'Human Resource Management',
+                        modules: [
+                            'Module 1: Introduction to HRM',
+                            'Module 2: Recruitment & Selection',
+                            'Module 3: Training & Development',
+                            'Module 4: Performance Management',
+                            'Module 5: Payroll & Compensation',
+                            'Module 6: Employee Engagement',
+                            'Module 7: Labor Laws & Compliance',
+                            'Module 8: HR Analytics Basics',
+                            'Module 9: Organizational Behavior',
+                            'Module 10: Conflict Management',
+                            'Module 11: Strategic HRM',
+                            'Module 12: HR Tech & Automation'
+                        ],
+                        projects: [
+                            'Complete Recruitment Process Case Study',
+                            'Payroll Management System Design',
+                            'Employee Engagement Survey Analysis',
+                            'HR Policy Drafting Project'
+                        ],
+                        outcomes: [
+                            'Master HR operations',
+                            'Design HR frameworks',
+                            'Manage employee lifecycle',
+                            'HR certification'
+                        ]
+                    },
+
+                    'business-analytics': {
+                        title: 'Business Analytics',
+                        modules: [
+                            'Module 1: Introduction to Business Analytics',
+                            'Module 2: Excel for Analytics',
+                            'Module 3: SQL for Business',
+                            'Module 4: Power BI Fundamentals',
+                            'Module 5: Data Visualization',
+                            'Module 6: Financial Analytics',
+                            'Module 7: Predictive Modeling',
+                            'Module 8: Market Basket Analysis',
+                            'Module 9: Customer Segmentation',
+                            'Module 10: Time Series Forecasting',
+                            'Module 11: Business Reporting',
+                            'Module 12: Analytics Strategy'
+                        ],
+                        projects: [
+                            'Retail Sales Dashboard',
+                            'Customer Retention Model',
+                            'Profitability Analysis',
+                            'Predictive Sales Forecast'
+                        ],
+                        outcomes: [
+                            'Analyze business data',
+                            'Build dashboards',
+                            'Forecast business trends',
+                            'Business analytics certification'
+                        ]
+                    },
+
+                    'finance': {
+                        title: 'Finance Management',
+                        modules: [
+                            'Module 1: Financial Accounting',
+                            'Module 2: Corporate Finance Basics',
+                            'Module 3: Financial Statement Analysis',
+                            'Module 4: Budgeting & Forecasting',
+                            'Module 5: Investment Analysis',
+                            'Module 6: Risk Management',
+                            'Module 7: Capital Budgeting',
+                            'Module 8: Financial Modeling',
+                            'Module 9: Stock Market Fundamentals',
+                            'Module 10: Portfolio Management',
+                            'Module 11: Taxation Basics',
+                            'Module 12: Financial Planning'
+                        ],
+                        projects: [
+                            'Company Financial Analysis',
+                            'Investment Portfolio Creation',
+                            'Budget Planning Case Study',
+                            'Stock Market Analysis Report'
+                        ],
+                        outcomes: [
+                            'Interpret financial statements',
+                            'Make investment decisions',
+                            'Build financial models',
+                            'Finance certification'
+                        ]
+                    }
+
+
+                    
+                };
+
+        function showCourseDetails(courseKey) {
+        const modal = document.getElementById('courseDetailsModal');
+        const modalContent = document.getElementById('modal-course-content');
+
+        const syllabus = courseSyllabus[courseKey];
+
+        if (!syllabus) {
+            modalContent.innerHTML = "<p>Course details not found.</p>";
+            modal.style.display = "block";
+            return;
+        }
+
+        // Split 12 modules into 6 + 6
+        const month1Modules = syllabus.modules.slice(0, 6);
+        const month2Modules = syllabus.modules.slice(6);
+
+        modalContent.innerHTML = `
+            <div class="course-detail-wrapper">
+                <div class="detail-header">
+                    <h2>${syllabus.title}</h2>
+                    <span class="course-badge-large">2-Month Program</span>
+                </div>
+
+                <div class="price-tag">₹ 12,990</div>
+
+                <div class="syllabus-container">
+
+                    <!-- Month 1 -->
+                    <div class="month-card month-1">
+                        <div class="month-header">
+                            <span class="month-icon"><i class="fas fa-calendar-alt"></i></span>
+                            <span class="month-title">Month 1: Industry Training</span>
+                        </div>
+                        <div class="month-content">
+                            <h4><i class="fas fa-book-open"></i> Modules Covered:</h4>
+                            <ul class="topic-list">
+                                ${month1Modules.map(m => 
+                                    `<li><i class="fas fa-check-circle"></i> ${m}</li>`
+                                ).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Month 2 -->
+                    <div class="month-card month-2">
+                        <div class="month-header">
+                            <span class="month-icon"><i class="fas fa-rocket"></i></span>
+                            <span class="month-title">Month 2: Advanced & Projects</span>
+                        </div>
+                        <div class="month-content">
+                            <h4><i class="fas fa-book-open"></i> Advanced Modules:</h4>
+                            <ul class="topic-list">
+                                ${month2Modules.map(m => 
+                                    `<li><i class="fas fa-check-circle"></i> ${m}</li>`
+                                ).join('')}
+                            </ul>
+
+                            <h4 style="margin-top: 1.5rem;">
+                                <i class="fas fa-project-diagram"></i> Projects:
+                            </h4>
+                            <ul class="project-list">
+                                ${syllabus.projects.map(p => 
+                                    `<li><i class="fas fa-star"></i> ${p}</li>`
+                                ).join('')}
+                            </ul>
+
+                            <h4 style="margin-top: 1.5rem;">
+                                <i class="fas fa-trophy"></i> Outcomes:
+                            </h4>
+                            <ul class="outcome-list">
+                                ${syllabus.outcomes.map(o => 
+                                    `<li><i class="fas fa-check"></i> ${o}</li>`
+                                ).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-footer">
+                    <button class="btn-primary btn-large" onclick="enrollCourse('${courseKey}')">
+                        <i class="fas fa-graduation-cap"></i> Enroll Now - ₹ 12,990
+                    </button>
+                </div>
+            </div>
+        `;
+
+        modal.style.display = "block";
+}
+
+
+        function enrollCourse(courseId) {
+            const modalContent = document.getElementById('modal-course-content');
+
+            modalContent.innerHTML = `
+                <div class="course-detail-wrapper">
+                    <div class="detail-header">
+                        <h2>Enroll in Course</h2>
+                    </div>
+
+                    <form method="POST" action="/submit-inquiry" style="padding:20px;">
+                        <input type="hidden" name="course_id" value="${courseId}">
+
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" name="name" required style="width:100%; padding:10px;">
+                        </div>
+
+                        <div class="form-group" style="margin-top:15px;">
+                            <label>Phone Number</label>
+                            <input type="text" name="phone" required style="width:100%; padding:10px;">
+                        </div>
+
+                        <div class="form-group" style="margin-top:15px;">
+                            <label>College Name</label>
+                            <input type="text" name="college_name" required style="width:100%; padding:10px;">
+                        </div>
+
+                        <div class="form-group" style="margin-top:15px;">
+                            <label>Branch</label>
+                            <input type="text" name="branch" required style="width:100%; padding:10px;">
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-large" style="margin-top:20px;">
+                            Send Enrollment Request
+                        </button>
+                    </form>
+                </div>
+            `;
+        }
+
+
+        // Close modal
+        document.querySelector('.close-modal').addEventListener('click', function() {
+            document.getElementById('courseDetailsModal').style.display = 'none';
+        });
+
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('courseDetailsModal');
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Filter functionality
+        function filterCourses() {
+            const searchTerm = document.getElementById('course-search').value.toLowerCase();
+            const level = document.getElementById('level-filter').value;
+            const category = document.getElementById('category-filter').value;
+            
+            const courses = document.querySelectorAll('.college-course-card');
+            let visibleCount = 0;
+            
+            courses.forEach(course => {
+                const title = course.querySelector('.course-title').textContent.toLowerCase();
+                const description = course.querySelector('.course-description').textContent.toLowerCase();
+                const courseCategory = course.dataset.category;
+                const courseLevel = course.dataset.level;
+            
+                const matchesSearch = title.includes(searchTerm) || description.includes(searchTerm);
+
+                const matchesLevel = !level || courseLevel === level;
+                const matchesCategory = !category || courseCategory === category;
+                
+                if (matchesSearch && matchesLevel && matchesCategory) {
+                    course.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    course.style.display = 'none';
+                }
+            });
+            
+            document.getElementById('course-count').textContent = visibleCount;
+        }
+
+        function resetFilters() {
+            document.getElementById('course-search').value = '';
+            document.getElementById('level-filter').value = '';
+            document.getElementById('category-filter').value = '';
+            filterCourses();
+        }
+
+        // Event listeners
+        document.getElementById('course-search')?.addEventListener('input', filterCourses);
+        document.getElementById('level-filter')?.addEventListener('change', filterCourses);
+        document.getElementById('category-filter')?.addEventListener('change', filterCourses);
+    </script>
+    
+</body>
+</html>

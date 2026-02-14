@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class {{ class_level }} | Hyntrixx Tech</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/class.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <style>
+    * {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+</style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('index') }}" style="text-decoration: none;">
+                    <h1>
+                        <span class="yellow-text">HYNTRIXX</span>
+                        <span class="black-text">TECH</span>
+                    </h1>
+                    <p class="tagline">Technological and Educare Solutions</p>
+                </a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('kids_home') }}">Kids</a></li>
+                <li><a href="{{ url_for('college_home') }}">College</a></li>
+                <li><a href="{{ url_for('login') }}" class="btn-login">Login</a></li>
+                <li><a href="{{ url_for('register') }}" class="btn-register">Register</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Class Header -->
+    <section class="class-header">
+        <div class="container">
+            <h1>Class {{ class_level }}</h1>
+            <div class="class-info">
+                <p><i class="fas fa-user-graduate"></i> Recommended Age: 
+                    {% if class_level == 1 %}6-7 years
+                    {% elif class_level == 2 %}7-8 years
+                    {% elif class_level == 3 %}8-9 years
+                    {% elif class_level == 4 %}9-10 years
+                    {% elif class_level == 5 %}10-11 years
+                    {% elif class_level == 6 %}11-12 years
+                    {% elif class_level == 7 %}12-13 years
+                    {% elif class_level == 8 %}13-14 years
+                    {% elif class_level == 9 %}14-15 years
+                    {% elif class_level == 10 %}15-16 years
+                    {% endif %}
+                </p>
+                <p><i class="fas fa-book"></i> Subjects: 
+                    {% if class_level == 1 %}English, Mathematics
+                    {% elif class_level == 2 %}English, Mathematics
+                    {% elif class_level == 3 %}English, Mathematics, EVS
+                    {% elif class_level == 4 %}English, Mathematics, EVS
+                    {% elif class_level == 5 %}English, Mathematics, EVS
+                    {% elif class_level == 6 %}Mathematics, Science, Social Science
+                    {% elif class_level == 7 %}Mathematics, Science, Social Science
+                    {% elif class_level == 8 %}English, Mathematics, Science, Social Science
+                    {% elif class_level == 9 %}English, Mathematics, Physics, Chemistry, Biology, Social Science
+                    {% elif class_level == 10 %}English, Mathematics, Physics, Chemistry, Biology, Social Science
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Subjects -->
+    <section class="class-subjects">
+        <div class="container">
+            <h2 class="section-title">Class {{ class_level }} <span class="yellow-text">Subjects</span></h2>
+            
+            <!-- Display subjects based on class level -->
+            {% if class_level == 1 %}
+                <!-- Class 1 -->
+                <div class="subject-section">
+                    <h3><i class="fas fa-language yellow-icon"></i> English</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Two Little Hands</div>
+                        <div class="topic-card">Greetings</div>
+                        <div class="topic-card">Picture Time</div>
+                        <div class="topic-card">The Cap-seller and the Monkeys</div>
+                        <div class="topic-card">A Farm</div>
+                        <div class="topic-card">Fun with Pictures</div>
+                        <div class="topic-card">The Food We Eat</div>
+                        <div class="topic-card">The Four Seasons</div>
+                        <div class="topic-card">Anandi's Rainbow</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-calculator yellow-icon"></i> Mathematics</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Shapes and Space</div>
+                        <div class="topic-card">Numbers from One to Nine</div>
+                        <div class="topic-card">Addition</div>
+                        <div class="topic-card">Subtraction</div>
+                        <div class="topic-card">Numbers from Ten to Twenty</div>
+                        <div class="topic-card">Time</div>
+                        <div class="topic-card">Measurement</div>
+                        <div class="topic-card">Numbers from Twenty-one to Fifty</div>
+                        <div class="topic-card">Data Handling</div>
+                        <div class="topic-card">Patterns</div>
+                        <div class="topic-card">Money</div>
+                    </div>
+                </div>
+                
+            {% elif class_level == 2 %}
+                <!-- Class 2 -->
+                <div class="subject-section">
+                    <h3><i class="fas fa-language yellow-icon"></i> English</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">First Day at School</div>
+                        <div class="topic-card">Haldi's Adventure</div>
+                        <div class="topic-card">I Am Lucky!</div>
+                        <div class="topic-card">The Wind and the Sun</div>
+                        <div class="topic-card">Rain</div>
+                        <div class="topic-card">Storm in the Garden</div>
+                        <div class="topic-card">Zoo Manners</div>
+                        <div class="topic-card">The Magic Porridge Pot</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-calculator yellow-icon"></i> Mathematics</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">What is Long, What is Round?</div>
+                        <div class="topic-card">Counting in Groups</div>
+                        <div class="topic-card">Counting in Tens</div>
+                        <div class="topic-card">Patterns</div>
+                        <div class="topic-card">Jugs and Mugs</div>
+                        <div class="topic-card">Give and Take</div>
+                        <div class="topic-card">Lines and Lines</div>
+                    </div>
+                </div>
+                
+            {% elif class_level == 3 %}
+                <!-- Class 3 -->
+                <div class="subject-section">
+                    <h3><i class="fas fa-language yellow-icon"></i> English</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Good Morning</div>
+                        <div class="topic-card">The Magic Garden</div>
+                        <div class="topic-card">Bird Talk</div>
+                        <div class="topic-card">The Enormous Turnip</div>
+                        <div class="topic-card">The Yellow Butterfly</div>
+                        <div class="topic-card">Trains</div>
+                        <div class="topic-card">My Silly Sister</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-calculator yellow-icon"></i> Mathematics</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Where to Look From</div>
+                        <div class="topic-card">Fun with Numbers</div>
+                        <div class="topic-card">Time Goes On</div>
+                        <div class="topic-card">Play with Patterns</div>
+                        <div class="topic-card">Can We Share?</div>
+                        <div class="topic-card">Smart Charts</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-leaf yellow-icon"></i> EVS</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Poonam's Day Out</div>
+                        <div class="topic-card">The Plant Fairy</div>
+                        <div class="topic-card">Water O' Water!</div>
+                        <div class="topic-card">Foods We Eat</div>
+                        <div class="topic-card">Making Pots</div>
+                        <div class="topic-card">Web of Life</div>
+                    </div>
+                </div>
+                
+            {% elif class_level == 4 %}
+                <!-- Class 4 -->
+                <div class="subject-section">
+                    <h3><i class="fas fa-language yellow-icon"></i> English</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Wake Up!</div>
+                        <div class="topic-card">Neha's Alarm Clock</div>
+                        <div class="topic-card">Alice in Wonderland</div>
+                        <div class="topic-card">Helen Keller</div>
+                        <div class="topic-card">The Giving Tree</div>
+                        <div class="topic-card">Pinocchio</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-calculator yellow-icon"></i> Mathematics</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Building with Bricks</div>
+                        <div class="topic-card">A Trip to Bhopal</div>
+                        <div class="topic-card">Halves and Quarters</div>
+                        <div class="topic-card">Tables and Shares</div>
+                        <div class="topic-card">Smart Charts</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-leaf yellow-icon"></i> EVS</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Going to School</div>
+                        <div class="topic-card">A Day with Nandu</div>
+                        <div class="topic-card">Changing Families</div>
+                        <div class="topic-card">Too Much Water, Too Little Water</div>
+                        <div class="topic-card">Chuskit Goes to School</div>
+                    </div>
+                </div>
+                
+            {% elif class_level == 5 %}
+                <!-- Class 5 -->
+                <div class="subject-section">
+                    <h3><i class="fas fa-language yellow-icon"></i> English</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">A Letter to God</div>
+                        <div class="topic-card">From the Diary of Anne Frank</div>
+                        <div class="topic-card">The Little Girl</div>
+                        <div class="topic-card">Trees</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-calculator yellow-icon"></i> Mathematics</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">The Fish Tale</div>
+                        <div class="topic-card">Shapes and Angles</div>
+                        <div class="topic-card">Parts and Wholes</div>
+                        <div class="topic-card">Mapping Your Way</div>
+                        <div class="topic-card">Scout Badge</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-leaf yellow-icon"></i> EVS</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Seeds and Seeds</div>
+                        <div class="topic-card">Water</div>
+                        <div class="topic-card">Air Around Us</div>
+                        <div class="topic-card">Food and Nutrition</div>
+                        <div class="topic-card">Safety and First Aid</div>
+                    </div>
+                </div>
+                
+            {% elif class_level == 6 %}
+                <!-- Class 6 -->
+                <div class="subject-section">
+                    <h3><i class="fas fa-calculator yellow-icon"></i> Mathematics</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Knowing Our Numbers</div>
+                        <div class="topic-card">Integers</div>
+                        <div class="topic-card">Fractions</div>
+                        <div class="topic-card">Algebra</div>
+                        <div class="topic-card">Practical Geometry</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-flask yellow-icon"></i> Science</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Food: Where Does It Come From?</div>
+                        <div class="topic-card">Separation of Substances</div>
+                        <div class="topic-card">Getting to Know Plants</div>
+                        <div class="topic-card">Light, Shadows and Reflections</div>
+                        <div class="topic-card">Fun with Magnets</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-globe-asia yellow-icon"></i> Social Science</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">What, Where, How and When?</div>
+                        <div class="topic-card">Ashoka, The Emperor Who Gave Up War</div>
+                        <div class="topic-card">The Earth in the Solar System</div>
+                        <div class="topic-card">Understanding Diversity</div>
+                    </div>
+                </div>
+                
+            {% elif class_level == 7 %}
+                <!-- Class 7 -->
+                <div class="subject-section">
+                    <h3><i class="fas fa-calculator yellow-icon"></i> Mathematics</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Integers</div>
+                        <div class="topic-card">Rational Numbers</div>
+                        <div class="topic-card">Simple Equations</div>
+                        <div class="topic-card">Comparing Quantities</div>
+                        <div class="topic-card">Mensuration</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-flask yellow-icon"></i> Science</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Nutrition in Plants</div>
+                        <div class="topic-card">Heat</div>
+                        <div class="topic-card">Acids, Bases and Salts</div>
+                        <div class="topic-card">Respiration in Organisms</div>
+                        <div class="topic-card">Water: A Precious Resource</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-globe-asia yellow-icon"></i> Social Science</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Tracing Changes Through a Thousand Years</div>
+                        <div class="topic-card">The Mughal Empire</div>
+                        <div class="topic-card">Environment</div>
+                        <div class="topic-card">On Equality</div>
+                    </div>
+                </div>
+                
+            {% elif class_level == 8 %}
+                <!-- Class 8 -->
+                <div class="subject-section">
+                    <h3><i class="fas fa-language yellow-icon"></i> English (Honeydew)</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">The Best Christmas Present in the World</div>
+                        <div class="topic-card">The Tsunami</div>
+                        <div class="topic-card">Glimpses of the Past</div>
+                        <div class="topic-card">Bepin Choudhury's Lapse of Memory</div>
+                        <div class="topic-card">The Summit Within</div>
+                        <div class="topic-card">This is Jody's Fawn</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-calculator yellow-icon"></i> Mathematics</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Rational Numbers</div>
+                        <div class="topic-card">Linear Equations in One Variable</div>
+                        <div class="topic-card">Understanding Quadrilaterals</div>
+                        <div class="topic-card">Data Handling</div>
+                        <div class="topic-card">Squares and Square Roots</div>
+                        <div class="topic-card">Mensuration</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-flask yellow-icon"></i> Science</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Crop Production and Management</div>
+                        <div class="topic-card">Microorganisms</div>
+                        <div class="topic-card">Coal and Petroleum</div>
+                        <div class="topic-card">Combustion and Flame</div>
+                        <div class="topic-card">Conservation of Plants and Animals</div>
+                        <div class="topic-card">Light</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-globe-asia yellow-icon"></i> Social Science</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">How, When and Where</div>
+                        <div class="topic-card">Resources</div>
+                        <div class="topic-card">The Indian Constitution</div>
+                        <div class="topic-card">Judiciary</div>
+                    </div>
+                </div>
+                
+            {% elif class_level == 9 %}
+                <!-- Class 9 -->
+                <div class="subject-section">
+                    <h3><i class="fas fa-language yellow-icon"></i> English (Beehive)</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">The Fun They Had</div>
+                        <div class="topic-card">The Sound of Music</div>
+                        <div class="topic-card">The Little Girl</div>
+                        <div class="topic-card">A Truly Beautiful Mind</div>
+                        <div class="topic-card">The Snake and the Mirror</div>
+                        <div class="topic-card">My Childhood</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-calculator yellow-icon"></i> Mathematics</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Number Systems</div>
+                        <div class="topic-card">Polynomials</div>
+                        <div class="topic-card">Linear Equations in Two Variables</div>
+                        <div class="topic-card">Triangles</div>
+                        <div class="topic-card">Statistics</div>
+                        <div class="topic-card">Surface Areas and Volumes</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-atom yellow-icon"></i> Physics</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Motion</div>
+                        <div class="topic-card">Force and Laws of Motion</div>
+                        <div class="topic-card">Gravitation</div>
+                        <div class="topic-card">Work and Energy</div>
+                        <div class="topic-card">Sound</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-flask yellow-icon"></i> Chemistry</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Matter in Our Surroundings</div>
+                        <div class="topic-card">Is Matter Around Us Pure?</div>
+                        <div class="topic-card">Atoms and Molecules</div>
+                        <div class="topic-card">Structure of the Atom</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-dna yellow-icon"></i> Biology</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">The Fundamental Unit of Life</div>
+                        <div class="topic-card">Tissues</div>
+                        <div class="topic-card">Diversity in Living Organisms</div>
+                        <div class="topic-card">Why Do We Fall Ill?</div>
+                        <div class="topic-card">Natural Resources</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-globe-asia yellow-icon"></i> Social Science</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">The French Revolution</div>
+                        <div class="topic-card">India – Size and Location</div>
+                        <div class="topic-card">What is Democracy?</div>
+                        <div class="topic-card">People as Resource</div>
+                    </div>
+                </div>
+                
+            {% elif class_level == 10 %}
+                <!-- Class 10 -->
+                <div class="subject-section">
+                    <h3><i class="fas fa-language yellow-icon"></i> English (First Flight)</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">A Letter to God</div>
+                        <div class="topic-card">Nelson Mandela</div>
+                        <div class="topic-card">Two Stories About Flying</div>
+                        <div class="topic-card">From the Diary of Anne Frank</div>
+                        <div class="topic-card">The Hundred Dresses</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-calculator yellow-icon"></i> Mathematics</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Real Numbers</div>
+                        <div class="topic-card">Polynomials</div>
+                        <div class="topic-card">Pair of Linear Equations in Two Variables</div>
+                        <div class="topic-card">Quadratic Equations</div>
+                        <div class="topic-card">Triangles</div>
+                        <div class="topic-card">Statistics</div>
+                        <div class="topic-card">Probability</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-atom yellow-icon"></i> Physics</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Light – Reflection and Refraction</div>
+                        <div class="topic-card">Human Eye and the Colourful World</div>
+                        <div class="topic-card">Electricity</div>
+                        <div class="topic-card">Magnetic Effects of Electric Current</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-flask yellow-icon"></i> Chemistry</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Chemical Reactions and Equations</div>
+                        <div class="topic-card">Acids, Bases and Salts</div>
+                        <div class="topic-card">Metals and Non-metals</div>
+                        <div class="topic-card">Carbon and Its Compounds</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-dna yellow-icon"></i> Biology</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">Life Processes</div>
+                        <div class="topic-card">Control and Coordination</div>
+                        <div class="topic-card">How do Organisms Reproduce?</div>
+                        <div class="topic-card">Heredity and Evolution</div>
+                        <div class="topic-card">Our Environment</div>
+                    </div>
+                </div>
+                
+                <div class="subject-section">
+                    <h3><i class="fas fa-globe-asia yellow-icon"></i> Social Science</h3>
+                    <div class="topics-grid">
+                        <div class="topic-card">The Rise of Nationalism in Europe</div>
+                        <div class="topic-card">Resources and Development</div>
+                        <div class="topic-card">Power Sharing</div>
+                        <div class="topic-card">Development</div>
+                    </div>
+                </div>
+                
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Class Features -->
+    <section class="class-features">
+        <div class="container">
+            <h2 class="section-title">Class {{ class_level }} <span class="yellow-text">Features</span></h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Animated Lessons</h3>
+                    <p>Engaging animated content for better understanding</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Interactive Games</h3>
+                    <p>Learning through fun educational games</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Practice Worksheets</h3>
+                    <p>Printable worksheets for practice</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor learning progress and achievements</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Buttons -->
+    <section class="class-navigation">
+        <div class="container">
+            <div class="nav-buttons">
+                {% if class_level > 1 %}
+                <a href="{{ url_for('kids_class', class_level=class_level-1) }}" class="btn-nav prev">
+                    <i class="fas fa-arrow-left"></i> Class {{ class_level-1 }}
+                </a>
+                {% endif %}
+                
+                <a href="{{ url_for('kids_home') }}" class="btn-nav home">
+                    <i class="fas fa-home"></i> All Classes
+                </a>
+                
+                {% if class_level < 10 %}
+                <a href="{{ url_for('kids_class', class_level=class_level+1) }}" class="btn-nav next">
+                    Class {{ class_level+1 }} <i class="fas fa-arrow-right"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Hyntrixx Tech</h3>
+                    <p>Technological and Educare Solutions</p>
+                    <p>Making learning enjoyable for Class {{ class_level }} students</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Home</a></li>
+                        <li><a href="{{ url_for('kids_home') }}">All Kids Classes</a></li>
+                        <li><a href="{{ url_for('college_home') }}">College Courses</a></li>
+                        <li><a href="{{ url_for('login') }}">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Support</h3>
+                    <p><i class="fas fa-envelope"></i> support@hyntrixx.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-clock"></i> Support: 9 AM - 6 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Hyntrixx Technological and Educare Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/class.js') }}"></script>
+</body>
+</html>

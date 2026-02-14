@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Hyntrixx Tech</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <style>
+    * {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+</style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="{{ url_for('index') }}" style="text-decoration: none;">
+                    <h1>
+                        <span class="yellow-text">HYNTRIXX</span>
+                        <span class="black-text">TECH</span>
+                    </h1>
+                    <p class="tagline">Technological and Educare Solutions</p>
+                </a>
+            </div>
+                <div class="startup-india-badge" onclick="window.open('https://www.startupindia.gov.in/', '_blank')" title="Recognized by Startup India">
+                <div class="startup-logo">
+                    <img src="{{ url_for('static', filename='images/startup-india-logo.png') }}" 
+                         alt="Startup India" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='🇮🇳'">
+                </div>
+                <div class="startup-info">
+                    <span class="startup-name">STARTUP INDIA</span>
+                    <span class="startup-id">IN-0226-9402EP</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('explore') }}">Courses</a></li>
+                <li><a href="{{ url_for('dashboard') }}" class="active">Dashboard</a></li>
+                {% if user.is_admin %}
+                <li><a href="{{ url_for('admin_dashboard') }}">Admin</a></li>
+                {% endif %}
+                <li class="user-menu">
+                    <a href="#" class="user-profile">
+                        <i class="fas fa-user-circle"></i>
+                        {{ username }}
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="{{ url_for('profile') }}">
+                            <i class="fas fa-user"></i> Profile
+                        </a>
+
+                        <a href="{{ url_for('settings') }}">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+
+                        <div class="divider"></div>
+
+                        <a href="{{ url_for('logout') }}" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+
+                </li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Main Content -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <div class="avatar">
+                        {% if user.profile_picture %}
+                        <img src="{{ user.profile_picture }}" alt="{{ username }}">
+                        {% else %}
+                        <i class="fas fa-user-circle"></i>
+                        {% endif %}
+                    </div>
+                    <div class="user-details">
+                        <h3>{{ user.full_name or username }}</h3>
+                        <p>{{ user.email }}</p>
+                        {% if user.college %}
+                        <p class="college"><i class="fas fa-graduation-cap"></i> {{ user.college }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="member-since">
+                    <p>Member since {{ user.created_at.strftime('%B %Y') }}</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active">
+                        <a href="{{ url_for('dashboard') }}">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('progress') }}">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Progress</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('certificates') }}">
+                            <i class="fas fa-certificate"></i>
+                            <span>Certificates</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('bookmarks') }}">
+                            <i class="fas fa-bookmark"></i>
+                            <span>Bookmarks</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="upgrade-card">
+                    <h4><i class="fas fa-crown yellow-icon"></i> Upgrade to Pro</h4>
+                    <p>Get access to all premium courses</p>
+                    <a href="{{ url_for('pricing') }}" class="btn-upgrade">Upgrade Now</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <h1>Welcome back, {{ username }}! 👋</h1>
+                    <p>Continue your learning journey. You have {{ enrollments|length }} active courses.</p>
+                </div>
+                <div class="welcome-actions">
+                    <a href="{{ url_for('explore') }}" class="btn-primary">
+                        <i class="fas fa-plus"></i> Explore New Courses
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ enrollments|length }}</h3>
+                        <p>Active Courses</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{ total_hours }}</h3>
+                        <p>Hours Studied</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{certificates}}</h3>
+                        <p>Certificates</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>{{streak}}</h3>
+                        <p>Days Streak</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Chart -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2>Learning Progress</h2>
+                    <select id="progress-filter">
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="year">This Year</option>
+                    </select>
+                </div>
+                <canvas id="progressChart"></canvas>
+            </div>
+
+            <!-- Continue Learning -->
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Continue Learning</h2>
+                    <a href="{{ url_for('explore') }}" class="view-all">View All</a>
+                </div>
+
+                {% if enrollments %}
+                <div class="courses-grid">
+                    {% for enrollment in enrollments[:3] %}
+                    <div class="course-card">
+                        <div class="course-progress">
+                            <div class="progress-circle" data-progress="{{ enrollment.progress }}">
+                                <span>{{ enrollment.progress|int }}%</span>
+                            </div>
+                        </div>
+                        <div class="course-content">
+                            <h3>{{ enrollment.course.title }}</h3>
+                            <p class="course-category">{{ enrollment.course.category }}</p>
+
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="{{ enrollment.progress }}"></div>
+                            </div>
+
+                            <p class="progress-text">Progress: {{ enrollment.progress|int }}%</p>
+
+                            <div class="course-actions">
+                                <a href="{{ url_for('course_detail', course_id=enrollment.course.id) }}"
+                                    class="btn-continue">
+                                    <i class="fas fa-play"></i> Continue
+                                </a>
+                                <a href="{{ url_for('course_detail', course_id=enrollment.course.id) }}"
+                                    class="btn-outline">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-book-open fa-3x"></i>
+                    <h3>No courses enrolled yet</h3>
+                    <p>Start your learning journey by enrolling in a course</p>
+                    <a href="{{ url_for('explore') }}" class="btn-primary">
+                        <i class="fas fa-search"></i> Browse Courses
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+
+
+            <!-- Recommended Courses -->
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Recommended For You</h2>
+                </div>
+                <div class="recommended-grid">
+                    <div class="recommended-card">
+                        <div class="recommended-badge">
+                            <span>Trending</span>
+                        </div>
+                        <h3>Python for Data Science</h3>
+                        <p>Master Python libraries for data analysis</p>
+                        <div class="recommended-meta">
+                            <span><i class="fas fa-clock"></i> 6 weeks</span>
+                            <span><i class="fas fa-star yellow-icon"></i> 4.8</span>
+                        </div>
+                        <a href="{{ url_for('explore') }}" class="btn-recommended">Explore</a>
+                    </div>
+                    <div class="recommended-card">
+                        <div class="recommended-badge">
+                            <span>New</span>
+                        </div>
+                        <h3>Cloud Computing with AWS</h3>
+                        <p>Learn to deploy applications on AWS</p>
+                        <div class="recommended-meta">
+                            <span><i class="fas fa-clock"></i> 8 weeks</span>
+                            <span><i class="fas fa-star yellow-icon"></i> 4.9</span>
+                        </div>
+                        <a href="{{ url_for('explore') }}" class="btn-recommended">Explore</a>
+                    </div>
+                    <div class="recommended-card">
+                        <div class="recommended-badge">
+                            <span>Popular</span>
+                        </div>
+                        <h3>Full Stack Web Development</h3>
+                        <p>Build complete web applications</p>
+                        <div class="recommended-meta">
+                            <span><i class="fas fa-clock"></i> 12 weeks</span>
+                            <span><i class="fas fa-star yellow-icon"></i> 4.7</span>
+                        </div>
+                        <a href="{{ url_for('explore') }}"class="btn-recommended">Explore</a>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Hyntrixx Tech</h3>
+                    <p>Technological and Educare Solutions</p>
+                    <p>Empowering engineers through quality education</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Home</a></li>
+                        {% if session.get('user_type') == 'kids' %}
+                            <li><a href="{{ url_for('kids_home') }}">Courses</a></li>
+                        {% else %}
+                            <li><a href="{{ url_for('college_home') }}">Courses</a></li>
+                        {% endif %}
+
+                        <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                        <li>
+                            <a href="{{ url_for('placement_disclaimer') }}">
+                                <i class="fas fa-chevron-right"></i> Disclaimer
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('privacy_policy') }}">
+                                <i class="fas fa-chevron-right"></i> Privacy Policy
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('terms_of_service') }}">
+                                <i class="fas fa-chevron-right"></i> Terms of Service
+                            </a>
+                        </li> 
+                        <li>
+                            <a href="{{ url_for('refund_policy') }}">
+                                <i class="fas fa-chevron-right"></i> Refund Policy
+                            </a>
+                        </li>                           
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> support@hyntrixx.com</p>
+                    <p><i class="fas fa-phone"></i> +91 8971506103</p>
+                    <p><i class="fas fa-clock"></i> Support: 24/7</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Hyntrixx Technological and Educare Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script>
+        // Initialize progress circles
+        document.querySelectorAll('.progress-circle').forEach(circle => {
+            const progress = circle.dataset.progress;
+            circle.style.background = `conic-gradient(#FFD700 ${progress}%, #e0e0e0 0%)`;
+        });
+
+        // Chart.js for progress chart
+        const ctx = document.getElementById('progressChart').getContext('2d');
+        const progressChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Hours Studied',
+                    data: {{ progress_data | tojson }},
+                    borderColor: '#FFD700',
+                    backgroundColor: 'rgba(255, 215, 0, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        },
+                        ticks: {
+                            callback: function (value) {
+                                return value + ' hrs';
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.1)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Filter progress chart
+        document.getElementById('progress-filter').addEventListener('change', function (e) {
+            // In a real app, this would fetch new data based on the filter
+            console.log('Filter changed to:', e.target.value);
+        });
+
+        // User dropdown menu
+        document.querySelector('.user-profile').addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector('.dropdown-menu').classList.toggle('show');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.user-menu')) {
+                document.querySelector('.dropdown-menu').classList.remove('show');
+            }
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function () {
+            document.querySelector('.nav-links').classList.toggle('show');
+        });
+
+
+    </script>
+</body>
+
+</html>

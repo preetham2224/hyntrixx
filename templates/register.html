@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Hyntrixx Tech</title>
+    <!-- Load Google Fonts first -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Load Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Load your CSS files in correct order -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <!-- Add custom inline style to ensure auth.css overrides style.css -->
+    <style>
+        /* Force auth.css styles to take precedence */
+        @import url("{{ url_for('static', filename='css/auth.css') }}");
+        
+        /* Additional fixes if needed */
+        .auth-container {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%) !important;
+        }
+        
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px) !important;
+        }
+    </style>
+    <style>
+    * {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+</style>
+</head>
+<body>
+    <!-- Add floating particles for visual effect -->
+    <div class="auth-particle"></div>
+    <div class="auth-particle"></div>
+    <div class="auth-particle"></div>
+    <div class="auth-particle"></div>
+    
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1><span class="yellow-text", style="color: black;">HYNTRIXX</span></h1>
+                <p class="tagline">Technological and Educare Solutions</p>
+                <h2>Create Account</h2>
+                <p>Start your learning journey with us</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('register') }}" class="auth-form" id="registerForm" onsubmit="return validateForm()">
+                <div class="form-group">
+                    <label for="username">Full Name</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" name="username" required placeholder="Enter your full name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" required placeholder="Create a password">
+                        <i class="fas fa-eye toggle-password" onclick="togglePassword('password')"></i>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar"></div>
+                        <span class="strength-text" id="strength-text">Password strength: weak</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirm_password" name="confirm_password" required placeholder="Confirm your password">
+                        <i class="fas fa-eye toggle-password" onclick="togglePassword('confirm_password')"></i>
+                    </div>
+                    <span id="password-match" class="validation-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-auth" id="registerBtn">Create Account</button>
+
+                <!-- <div class="auth-divider">
+                    <span>Or sign up with</span>
+                </div>
+
+                <div class="social-login">
+                    <button type="button" class="btn-social google">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button type="button" class="btn-social github">
+                        <i class="fab fa-github"></i> GitHub
+                    </button>
+                </div> -->
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="{{ url_for('login') }}", style="color: black;">Login here</a></p>
+                    <p><a href="{{ url_for('index') }}" class="back-home"><i class="fas fa-arrow-left"></i> Back to Home</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script>
+        // Add loading state to register button
+        document.getElementById('registerForm')?.addEventListener('submit', function(e) {
+            const btn = document.getElementById('registerBtn');
+            btn.classList.add('loading');
+            btn.textContent = '';
+        });
+
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const passwordInput = document.getElementById(inputId);
+            const toggleIcon = passwordInput.nextElementSibling;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            const strengthBar = document.querySelector('.strength-bar');
+            const strengthText = document.getElementById('strength-text');
+            
+            if (!password) {
+                strengthBar.style.width = '0%';
+                strengthBar.style.backgroundColor = '#ff4444';
+                strengthText.textContent = 'Password strength: weak';
+                strengthText.setAttribute('data-strength', 'weak');
+                return;
+            }
+            
+            if (password.length >= 8) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            const width = strength * 20;
+            strengthBar.style.width = width + '%';
+            
+            if (strength <= 2) {
+                strengthBar.style.backgroundColor = '#ff4444';
+                strengthText.textContent = 'Password strength: weak';
+                strengthText.setAttribute('data-strength', 'weak');
+            } else if (strength <= 4) {
+                strengthBar.style.backgroundColor = '#ffa726';
+                strengthText.textContent = 'Password strength: medium';
+                strengthText.setAttribute('data-strength', 'medium');
+            } else {
+                strengthBar.style.backgroundColor = '#4CAF50';
+                strengthText.textContent = 'Password strength: strong';
+                strengthText.setAttribute('data-strength', 'strong');
+            }
+        }
+
+        // Validate form
+        function validateForm() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            const passwordMatch = document.getElementById('password-match');
+            const terms = document.getElementById('terms');
+            
+            if (password !== confirmPassword) {
+                passwordMatch.textContent = 'Passwords do not match!';
+                passwordMatch.style.color = '#ff4444';
+                return false;
+            } else {
+                passwordMatch.textContent = 'Passwords match!';
+                passwordMatch.style.color = '#4CAF50';
+            }
+            
+            if (!terms.checked) {
+                alert('Please accept the Terms & Conditions');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Real-time password strength
+        document.getElementById('password')?.addEventListener('input', function() {
+            checkPasswordStrength(this.value);
+            
+            const confirmPassword = document.getElementById('confirm_password');
+            if (confirmPassword && confirmPassword.value) {
+                const passwordMatch = document.getElementById('password-match');
+                if (this.value === confirmPassword.value) {
+                    passwordMatch.textContent = 'Passwords match!';
+                    passwordMatch.style.color = '#4CAF50';
+                } else {
+                    passwordMatch.textContent = 'Passwords do not match!';
+                    passwordMatch.style.color = '#ff4444';
+                }
+            }
+        });
+
+        document.getElementById('confirm_password')?.addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const passwordMatch = document.getElementById('password-match');
+            
+            if (password === this.value) {
+                passwordMatch.textContent = 'Passwords match!';
+                passwordMatch.style.color = '#4CAF50';
+            } else {
+                passwordMatch.textContent = 'Passwords do not match!';
+                passwordMatch.style.color = '#ff4444';
+            }
+        });
+
+        // Social login handlers
+        document.querySelector('.btn-social.google')?.addEventListener('click', function() {
+            this.classList.add('loading');
+            setTimeout(() => {
+                this.classList.remove('loading');
+                alert('Google registration would be implemented here');
+            }, 1000);
+        });
+
+        document.querySelector('.btn-social.github')?.addEventListener('click', function() {
+            this.classList.add('loading');
+            setTimeout(() => {
+                this.classList.remove('loading');
+                alert('GitHub registration would be implemented here');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
